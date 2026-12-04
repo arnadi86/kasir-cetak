@@ -3,6 +3,12 @@
 // ELEMEN HTML
 // ===================================
 
+const modalAlert = document.getElementById("modalAlert");
+const alertJudul = document.getElementById("alertJudul");
+const alertPesan = document.getElementById("alertPesan");
+const btnAlertOK = document.getElementById("btnAlertOK");
+const btnAlertBatal = document.getElementById("btnAlertBatal");
+
 const bagianKoneksi = document.getElementById("bagianKoneksi");
 const bagianTransaksi = document.getElementById("bagianTransaksi");
 
@@ -53,12 +59,8 @@ namaBarang.addEventListener("focusin", () => {
   namaBarang.select();
 });
 
-document.addEventListener("click", (event) => {
-  if (
-    !event.target.closest(".autocomplete-container")
-  ) {
-    hasilAutocomplete.style.display = "none";
-  }
+uangTunai.addEventListener("focusin", () => {
+  uangTunai.select();
 });
   
 namaBarang.addEventListener("input", () => {
@@ -69,18 +71,14 @@ namaBarang.addEventListener("input", () => {
   hasilAutocomplete.style.display = "none";
   
   if (kataKunci.length < 2) return;
-  /*
-  const hasil = dataBarang.filter((barang) =>
-    barang.nama.toLowerCase().includes(kataKunci)
-  );*/
   
-const hasil = dataBarang.filter((barang) => {
-  const nama = barang.nama.toLowerCase();
-  
-  const kata = kataKunci.split(/\s+/);
-  
-  return kata.every((k) => nama.includes(k));
-});
+  const hasil = dataBarang.filter((barang) => {
+    const nama = barang.nama.toLowerCase();
+    
+    const kata = kataKunci.split(/\s+/);
+    
+    return kata.every((k) => nama.includes(k));
+  });
   
   if (hasil.length === 0) return;
   
@@ -94,7 +92,7 @@ const hasil = dataBarang.filter((barang) => {
   
   item.addEventListener("click", () => {
     namaBarang.value = barang.nama;
-    hargaBarang.value = barang.harga;
+    hargaBarang.value = formatRupiah(barang.harga).replace("Rp", "");
     
     hasilAutocomplete.innerHTML = "";
     hasilAutocomplete.style.display = "none";
@@ -109,32 +107,17 @@ const hasil = dataBarang.filter((barang) => {
   hasilAutocomplete.style.display = "block";
 });
 
-/*
-function bunyiScanner() {
-  const audio = new(window.AudioContext || window.webkitAudioContext)();
-  
-  const oscillator = audio.createOscillator();
-  const volume = audio.createGain();
-  
-  oscillator.type = "sine";
-  oscillator.frequency.value = 2200;
-  
-  volume.gain.setValueAtTime(0.3, audio.currentTime);
-  volume.gain.exponentialRampToValueAtTime(
-    0.01,
-    audio.currentTime + 0.12
-  );
-  
-  oscillator.connect(volume);
-  volume.connect(audio.destination);
-  
-  oscillator.start();
-  oscillator.stop(audio.currentTime + 0.12);
-  
-  oscillator.onended = () => audio.close();
-}
-*/
+document.addEventListener("click", (event) => {
+  if (
+    !event.target.closest(".autocomplete-container")
+  ) {
+    hasilAutocomplete.style.display = "none";
+  }
+});
 
+formatInputRupiah(hargaBarang);
+formatInputRupiah(uangTunai);
+formatInputRupiah(inputHargaData);
 
 let audioContext;
 
@@ -220,7 +203,7 @@ function simpanDataBarang() {
 //localStorage.removeItem("dataBarang")
 
 namaBarang.addEventListener("input", () => {
-  formatTeks(namab);
+  formatTeks(namaBarang);
 });
 
 inputNamaData.addEventListener("input", () => {
@@ -245,7 +228,7 @@ function tambahDataBarang() {
   const harga = Number(document.getElementById("inputHargaData").value);
   
   if (!nama || !ukuran || !harga) {
-    alert("Lengkapi semua data barang!");
+    tampilkanAlert("Lengkapi semua data barang!");
     return;
   }
   
@@ -255,47 +238,39 @@ function tambahDataBarang() {
     ukuran: ukuran,
     harga: harga
   };
-  /*
-  dataBarang.push(barang);
 
-simpanDataBarang();
-
-tampilkanDataBarang();
-
-alert("Barang berhasil disimpan!");*/
-
-if (indexEditBarang !== null) {
-  const index = dataBarang.findIndex((item) => {
-    return item.id === indexEditBarang;
-  });
-  
-  if (index !== -1) {
-    dataBarang[index] = {
-      ...dataBarang[index],
-      nama: nama + " " + ukuran,
-      ukuran: ukuran,
-      harga: harga
-    };
+  if (indexEditBarang !== null) {
+    const index = dataBarang.findIndex((item) => {
+      return item.id === indexEditBarang;
+    });
+    
+    if (index !== -1) {
+      dataBarang[index] = {
+        ...dataBarang[index],
+        nama: nama + " " + ukuran,
+        ukuran: ukuran,
+        harga: harga
+      };
+    }
+    
+    indexEditBarang = null;
+    btnSimpanDataBarang.textContent = "Simpan";
+    
+    tampilkanAlert("Data barang berhasil diperbarui!");
+  } else {
+    dataBarang.push(barang);
+    tampilkanAlert("Barang berhasil disimpan!");
   }
+
+  simpanDataBarang();
+  tampilkanDataBarang();
+  
+  document.getElementById("inputNamaData").value = "";
+  document.getElementById("inputUkuranData").value = "";
+  document.getElementById("inputHargaData").value = "";
   
   indexEditBarang = null;
   btnSimpanDataBarang.textContent = "Simpan";
-  
-  alert("Data barang berhasil diperbarui!");
-} else {
-  dataBarang.push(barang);
-  //alert("Barang berhasil disimpan!");
-}
-
-simpanDataBarang();
-tampilkanDataBarang();
-
-document.getElementById("inputNamaData").value = "";
-document.getElementById("inputUkuranData").value = "";
-document.getElementById("inputHargaData").value = "";
-
-indexEditBarang = null;
-btnSimpanDataBarang.textContent = "Simpan";
 
 }
 
@@ -306,80 +281,58 @@ function tampilkanDataBarang() {
   
   //dataBarang.forEach((barang) => {
   
-const kataKunci = cariDataBarang.value.trim().toLowerCase();
-/*
-const hasilPencarian = dataBarang.filter((barang) => {
-  return barang.nama.toLowerCase().includes(kataKunci);
-});*/
-
-const hasilPencarian = dataBarang.filter((barang) => {
-  const nama = barang.nama.toLowerCase();
+  const kataKunci = cariDataBarang.value.trim().toLowerCase();
   
-  const kata = kataKunci.split(/\s+/);
-  
-  return kata.every((k) => nama.includes(k));
-});
+  const hasilPencarian = dataBarang.filter((barang) => {
+    const nama = barang.nama.toLowerCase();
+    
+    const kata = kataKunci.split(/\s+/);
+    
+    return kata.every((k) => nama.includes(k));
+  });
 
-hasilPencarian.forEach((barang) => {
+  hasilPencarian.forEach((barang) => {
     const item = document.createElement("li");
     
-    /*item.innerHTML = `
+    item.innerHTML = `
       <div>
+      <div class="col">
+        
+        <div>
         <strong>${barang.nama}</strong>
         <!--<div>${barang.ukuran}</div>-->
         <div>${formatRupiah(barang.harga)}</div>
+        </div>
+        
+        <div class="col btn-aksi">
+        <button id="btnEdit" class="btn-edit">
+        <i class="fa-solid fa-pencil"></i>
+        </button>
+        <button id="btnHapus" class="btn-hapus-data">
+        <i class="fa-solid fa-trash"></i>
+        </button>
+        </div>
+        
       </div>
-    `;*/
-    
-item.innerHTML = `
-  <div>
-  <div class="col">
-    
-    <div>
-    <strong>${barang.nama}</strong>
-    <!--<div>${barang.ukuran}</div>-->
-    <div>${formatRupiah(barang.harga)}</div>
-    </div>
-    
-    <div class="col btn-aksi">
-    <button id="btnEdit" class="btn-edit">
-    <i class="fa-solid fa-pencil"></i>
-    </button>
-    <button id="btnHapus" class="btn-hapus-data">
-    <i class="fa-solid fa-trash"></i>
-    </button>
-    </div>
-    
-  </div>
-  </div>
+      </div>
+    `;
 
-  <!--<div class="aksi-data-barang">
-    <button type="button" class="btn-edit">
-      Edit
-    </button>
+    const btnEdit = item.querySelector(".btn-edit");
+    const btnHapus = item.querySelector(".btn-hapus-data");
 
-    <button type="button" class="btn-hapus-data">
-      Hapus
-    </button>
-  </div>-->
-`;
+    btnEdit.addEventListener("click", () => {
+      indexEditBarang = barang.id;
+      
+      inputNamaData.value = barang.nama.replace(` ${barang.ukuran}`, "");
+      inputUkuranData.value = barang.ukuran;
+      inputHargaData.value = barang.harga;
+      
+      btnSimpanDataBarang.textContent = "Perbarui";
+    });
 
-const btnEdit = item.querySelector(".btn-edit");
-const btnHapus = item.querySelector(".btn-hapus-data");
-
-btnEdit.addEventListener("click", () => {
-  indexEditBarang = barang.id;
-  
-  inputNamaData.value = barang.nama.replace(` ${barang.ukuran}`, "");
-  inputUkuranData.value = barang.ukuran;
-  inputHargaData.value = barang.harga;
-  
-  btnSimpanDataBarang.textContent = "Perbarui";
-});
-
-btnHapus.addEventListener("click", () => {
-  hapusDataBarang(barang.id);
-});
+    btnHapus.addEventListener("click", () => {
+      hapusDataBarang(barang.id);
+    });
     
     daftar.appendChild(item);
   });
@@ -389,8 +342,8 @@ cariDataBarang.addEventListener("input", () => {
   tampilkanDataBarang();
 });
 
-function hapusDataBarang(id) {
-  const yakin = confirm("Yakin ingin menghapus barang ini?");
+async function hapusDataBarang(id) {
+  const yakin = await tampilkanKonfirmasi("Yakin ingin menghapus barang ini?");
   
   if (!yakin) return;
   
@@ -401,7 +354,7 @@ function hapusDataBarang(id) {
   simpanDataBarang();
   tampilkanDataBarang();
   
-  alert("Data barang berhasil dihapus!");
+  tampilkanAlert("Data barang berhasil dihapus!");
 }
 
 const btnSimpanDataBarang =
@@ -691,17 +644,11 @@ btnHubungkan.addEventListener("click", async () => {
     // Memperbarui tampilan
     statusPrinter.textContent = "Printer terhubung!";
     
-bagianKoneksi.hidden = true;
-bagianTransaksi.hidden = false;
-
-    /*hasilKoneksi.innerHTML =
-      "<b>Nama perangkat:</b> " +
-      perangkatPrinter.name +
-      "<br>" + hasil;*/
+    bagianKoneksi.hidden = true;
+    bagianTransaksi.hidden = false;
 
     btnHubungkan.disabled = true;
     btnPutus.disabled = false;
-    //btnTesCetak.disabled = !karakteristikCetak;
 
     // Memantau koneksi terputus
     perangkatPrinter.addEventListener(
@@ -714,11 +661,8 @@ bagianTransaksi.hidden = false;
     statusPrinter.textContent =
       "Gagal menghubungkan printer";
 
-    //hasilKoneksi.textContent = error.name + ": " + error.message;
-
     btnHubungkan.disabled = false;
     btnPutus.disabled = true;
-    //btnTesCetak.disabled = true;
 
     console.error(error);
 
@@ -806,7 +750,7 @@ function simpanPengaturan() {
     JSON.stringify(pengaturan)
   );
   
-  alert("Pengaturan toko berhasil disimpan!");
+  tampilkanAlert("Pengaturan toko berhasil disimpan!");
   
   modalPengaturan.classList.remove("aktif");
   
@@ -840,7 +784,7 @@ btnCetakStruk.addEventListener("click", async () => {
       return jumlah + (barang.harga * barang.jumlah);
     }, 0);
 
-    const tunai = Number(uangTunai.value) || 0;
+    const tunai = Number(uangTunai.value.replace(/\./g, "")) || 0;
 
     if (tunai < total) {
       throw new Error("Uang tunai masih kurang");
@@ -893,18 +837,18 @@ const pengaturan = JSON.parse(
     
     tampilkanDaftarBarang();
     
-    alert("Struk berhasil dicetak!");
+    tampilkanAlert("Struk berhasil dicetak!");
     
 
   } catch (error) {
 
-    alert("Gagal mencetak: " + error.message);
+    tampilkanAlert("Gagal mencetak: " + error.message);
     console.error(error);
 
   } finally {
 
     btnCetakStruk.disabled = false;
-    btnCetakStruk.textContent = "Cetak Struk";
+    btnCetakStruk.innerHTML = `<i class="fa-solid fa-print"></i> Cetak Struk`;
 
   }
 
@@ -933,137 +877,6 @@ btnKosongkan.addEventListener("click", () => {
   
 });
 
-
-
-// ===================================
-// TES CETAK
-// ===================================
-
-/*
-btnTesCetak.addEventListener("click", async () => {
-
-  try {
-
-    if (
-      !perangkatPrinter ||
-      !perangkatPrinter.gatt.connected ||
-      !karakteristikCetak
-    ) {
-      throw new Error("Printer belum terhubung");
-    }
-
-    btnTesCetak.disabled = true;
-    btnTesCetak.textContent = "Menguji printer...";
-
-    // Perintah ESC/POS:
-    // ESC d 3 = maju 3 baris kertas
-    const perintah = new Uint8Array([
-      0x1B,
-      0x64,
-      0x03
-    ]);
-
-    await karakteristikCetak.writeValueWithoutResponse(
-      perintah
-    );
-
-    statusPrinter.textContent =
-      "Perintah feed berhasil dikirim!";
-
-  } catch (error) {
-
-    statusPrinter.textContent =
-      "Gagal mengirim perintah";
-
-    hasilKoneksi.textContent =
-      error.name + ": " + error.message;
-
-    console.error(error);
-
-  } finally {
-
-    btnTesCetak.disabled =
-      !karakteristikCetak ||
-      !perangkatPrinter ||
-      !perangkatPrinter.gatt.connected;
-
-    btnTesCetak.textContent = "Tes Cetak";
-
-  }
-
-});
-*/
-
-
-/*
-btnTesCetak.addEventListener("click", async () => {
-
-  try {
-
-    if (!karakteristikCetak) {
-
-      throw new Error(
-        "Karakteristik cetak tidak ditemukan"
-      );
-
-    }
-
-    btnTesCetak.disabled = true;
-    btnTesCetak.textContent = "Sedang mencetak...";
-
-    const encoder = new TextEncoder();
-
-    // Inisialisasi ESC/POS
-    await kirimDataPrinter(
-      new Uint8Array([0x1B, 0x40])
-    );
-
-    // Membuat tulisan percobaan
-    const teks = encoder.encode(
-
-      "========================\n" +
-      "       HB PRINT\n" +
-      "========================\n" +
-      "\n" +
-      "    TEST PRINT BERHASIL!\n" +
-      "\n" +
-      "    PRINTER RPP02N\n" +
-      "\n" +
-      "========================\n" +
-      "\n\n\n"
-
-    );
-
-    // Mengirim tulisan ke printer
-    await kirimDataPrinter(teks);
-
-    statusPrinter.textContent =
-      "Perintah cetak berhasil dikirim!";
-
-  } catch (error) {
-
-    statusPrinter.textContent =
-      "Gagal mencetak";
-
-    hasilKoneksi.textContent =
-      error.name + ": " + error.message;
-
-    console.error(error);
-
-  } finally {
-
-    btnTesCetak.disabled =
-      !karakteristikCetak ||
-      !perangkatPrinter ||
-      !perangkatPrinter.gatt.connected;
-
-    btnTesCetak.textContent = "Tes Cetak";
-
-  }
-
-});
-*/
-
 // ===================================
 // DATA TRANSAKSI
 // ===================================
@@ -1075,6 +888,16 @@ let nomorTransaksiAktif = null;
 // ===================================
 // FORMAT RUPIAH
 // ===================================
+
+function formatInputRupiah(input) {
+  input.addEventListener("input", () => {
+    let angka = input.value.replace(/\D/g, "");
+    
+    input.value = angka ?
+      Number(angka).toLocaleString("id-ID") :
+      "";
+  });
+}
 
 function formatRupiah(angka) {
   
@@ -1123,50 +946,43 @@ function buatIsiStruk() {
     localStorage.getItem("pengaturanToko") || "{}"
   );
 
-  const toko = pengaturan.namaToko || "HB MART";
+  const toko = pengaturan.namaToko || "APP KasirCetak";
   const admin = pengaturan.namaAdmin || "";
   const alamat = pengaturan.alamatToko || "";
   const telepon = pengaturan.teleponToko || "";
 
   const garis = "-".repeat(lebar);
   
-function tengah(teks) {
-  const maksimal = lebar;
-  const kata = teks.split(" ");
-  const hasil = [];
-  let baris = "";
-  
-  kata.forEach((item) => {
-    const gabungan = baris ?
-      baris + " " + item :
-      item;
-    
-    if (gabungan.length > maksimal) {
-      if (baris) hasil.push(baris);
-      baris = item;
-    } else {
-      baris = gabungan;
-    }
-  });
-  
-  if (baris) hasil.push(baris);
-  
-  return hasil.map(teksBaris => {
-    const spasi = Math.max(
-      0,
-      Math.floor((maksimal - teksBaris.length) / 2)
-    );
-    
-    return " ".repeat(spasi) + teksBaris + "\n";
-  }).join("");
-}
-  /*
   function tengah(teks) {
-    return teks.padStart(
-      Math.floor((lebar + teks.length) / 2)
-    ) + "\n";
+    const maksimal = lebar;
+    const kata = teks.split(" ");
+    const hasil = [];
+    let baris = "";
+    
+    kata.forEach((item) => {
+      const gabungan = baris ?
+        baris + " " + item :
+        item;
+      
+      if (gabungan.length > maksimal) {
+        if (baris) hasil.push(baris);
+        baris = item;
+      } else {
+        baris = gabungan;
+      }
+    });
+    
+    if (baris) hasil.push(baris);
+    
+    return hasil.map(teksBaris => {
+      const spasi = Math.max(
+        0,
+        Math.floor((maksimal - teksBaris.length) / 2)
+      );
+      
+      return " ".repeat(spasi) + teksBaris + "\n";
+    }).join("");
   }
-  */
 
   function barisKanan(kiri, kanan) {
     const spasi = Math.max(
@@ -1186,9 +1002,7 @@ function tengah(teks) {
   isi += garis + "\n";
   
   // Nomor transaksi
-const nomorTransaksi = buatNomorTransaksi();
-
-//isi += barisKanan("No. Transaksi :", nomorTransaksi);
+  const nomorTransaksi = buatNomorTransaksi();
 
   // Tanggal dan waktu cetak
   const sekarang = new Date();
@@ -1205,15 +1019,12 @@ const nomorTransaksi = buatNomorTransaksi();
     hour12: false
   });
 
-  /*isi += "Tanggal : " + tanggal + "\n";
-  isi += "Waktu   : " + waktu + "\n";*/
-isi += barisKanan("No.TRX  :", nomorTransaksi);
-isi += barisKanan("Tanggal :", tanggal);
-isi += barisKanan("Waktu   :", waktu);
+  isi += barisKanan("No.TRX  :", nomorTransaksi);
+  isi += barisKanan("Tanggal :", tanggal);
+  isi += barisKanan("Waktu   :", waktu);
 
   if (admin) {
-    //isi += "Kasir   : " + admin + "\n";
-isi += barisKanan("Kasir   : ", admin);
+    isi += barisKanan("Kasir   : ", admin);
   }
 
   isi += garis + "\n";
@@ -1222,14 +1033,12 @@ isi += barisKanan("Kasir   : ", admin);
   dataTransaksi.forEach((barang, index) => {
     const subtotal = barang.harga * barang.jumlah;
 
-    isi += barang.nama + "\n";
+    isi += "* " + barang.nama + "\n";
 
-    const rincian =
-      "  " + Number(barang.harga).toLocaleString("id-ID") +
+    const rincian = Number(barang.harga).toLocaleString("id-ID") +
       " x " + barang.jumlah;
 
-    const nominal =
-      Number(subtotal).toLocaleString("id-ID");
+    const nominal = Number(subtotal).toLocaleString("id-ID");
 
     isi += barisKanan(rincian, nominal);
   });
@@ -1241,7 +1050,7 @@ isi += barisKanan("Kasir   : ", admin);
     0
   );
 
-  const tunai = Number(uangTunai.value) || 0;
+  const tunai = Number(uangTunai.value.replace(/\./g, "")) || 0;
   const kembalian = Math.max(0, tunai - total);
 
   isi += garis + "\n";
@@ -1258,105 +1067,6 @@ isi += barisKanan("Kasir   : ", admin);
     .map(baris => "    " + baris)
     .join("\n");
 }
-
-
-/*
-function buatIsiStruk() {
-
-  //const lebar = 48;
-  const lebar = 40;
-  let isi = "";
-
-  // Membuat garis sepanjang lebar cetak
-  const garis = "-".repeat(lebar);
-
-  // Membuat baris dengan nominal rata kanan
-  function barisKanan(kiri, kanan) {
-
-    const spasi = Math.max(
-      1,
-      lebar - kiri.length - kanan.length
-    );
-
-    return kiri + " ".repeat(spasi) + kanan + "\n";
-
-  }
-
-  // Judul toko rata tengah
-  const namaToko = "HB MART";
-  isi += namaToko.padStart(
-    Math.floor((lebar + namaToko.length) / 2)
-  ) + "\n";
-
-  isi += garis + "\n";
-
-  // Daftar barang
-  dataTransaksi.forEach((barang) => {
-
-    const subtotal = barang.harga * barang.jumlah;
-
-    //isi += barang.nama + "\n";
-    // Matikan mode huruf tebal
-    isi += "\x1B\x45\x00";
-    
-    // Cetak nama barang
-    isi += barang.nama + "\n";
-
-    const rincian =
-      Number(barang.harga).toLocaleString("id-ID") +
-      " x " +
-      barang.jumlah;
-
-    const nominal =
-      Number(subtotal).toLocaleString("id-ID");
-
-    isi += barisKanan(rincian, nominal);
-
-  });
-
-  const total = dataTransaksi.reduce((jumlah, barang) => {
-    return jumlah + (barang.harga * barang.jumlah);
-  }, 0);
-
-  const tunai = Number(uangTunai.value) || 0;
-  const kembalian = Math.max(0, tunai - total);
-
-  isi += garis + "\n";
-
-  isi += barisKanan(
-    "TOTAL",
-    formatRupiah(total)
-  );
-
-  isi += barisKanan(
-    "TUNAI",
-    formatRupiah(tunai)
-  );
-
-  isi += barisKanan(
-    "KEMBALI",
-    formatRupiah(kembalian)
-  );
-
-  isi += garis + "\n";
-
-  const terimaKasih = "Terima kasih";
-
-  isi += terimaKasih.padStart(
-    Math.floor((lebar + terimaKasih.length) / 2)
-  ) + "\n\n";
-
-  //return isi;
-  // Geser seluruh area cetak 4 karakter ke kanan
-  return isi
-    .split("\n")
-    .map(baris => "    " + baris)
-    .join("\n");
-
-}
-*/
-
-
 
 function tampilkanDaftarBarang() {
   
@@ -1415,33 +1125,31 @@ function tampilkanDaftarBarang() {
     
     nomi.appendChild(nomi1);
     nomi.appendChild(totalItem);
-    /*
-    item.appendChild(nomi);
+
+    // Tombol hapus barang
+    const btnHapus = document.createElement("button");
+    btnHapus.type = "button";
+    btnHapus.className = "btn-hapus";
+    btnHapus.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    btnHapus.title = "Hapus barang";
     
-    daftarBarang.appendChild(item);*/
-//item.appendChild(nomi);
+    btnHapus.addEventListener("click", async () => {
+      const yakin = await tampilkanKonfirmasi("Yakin ingin hapus item ini?");
+      
+      if (!yakin) return;
+      
+      hapusBarang(index);
+    });
 
-// Tombol hapus barang
-const btnHapus = document.createElement("button");
-btnHapus.type = "button";
-btnHapus.className = "btn-hapus";
-btnHapus.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-btnHapus.title = "Hapus barang";
-
-btnHapus.addEventListener("click", () => {
-  hapusBarang(index);
-});
-
-item.appendChild(btnHapus);
-
-item.appendChild(nomi); //dari atas
-
-daftarBarang.appendChild(item);
+    item.appendChild(btnHapus);
+    
+    item.appendChild(nomi); //dari atas
+    
+    daftarBarang.appendChild(item);
     
   });
   
   // Memperbarui total belanja
-  //totalBelanja.textContent = formatRupiah(total);
   totalBelanja.textContent = `${total ? `Total Belanja\n ${formatRupiah(total)}` : "Total Belanja Rp0"}`;
   
   hitungKembalian();
@@ -1460,7 +1168,7 @@ function hitungKembalian() {
     return jumlah + (barang.harga * barang.jumlah);
   }, 0);
   
-  const tunai = Number(uangTunai.value) || 0;
+  const tunai = Number(uangTunai.value.replace(/\./g, "")) || 0;
   
   const kembalian = Math.max(0, tunai - total);
   
@@ -1478,14 +1186,14 @@ btnTambahBarang.addEventListener("click", () => {
   
   const nama = namaBarang.value.trim();
   
-  const harga = Number(hargaBarang.value);
+  const harga = Number(hargaBarang.value.replace(/\./g, ""));
   
   const jumlah = Number(jumlahBarang.value);
   
   // Memeriksa input
   if (!nama) {
     
-    //alert("Nama barang harus diisi");
+    tampilkanAlert("Nama barang harus diisi");
     
     namaBarang.focus();
     
@@ -1495,7 +1203,7 @@ btnTambahBarang.addEventListener("click", () => {
   
   if (!hargaBarang.value || harga <= 0) {
     
-    //alert("Harga barang harus lebih dari 0");
+    tampilkanAlert("Harga barang harus lebih dari 0");
     
     hargaBarang.focus();
     
@@ -1505,7 +1213,7 @@ btnTambahBarang.addEventListener("click", () => {
   
   if (!jumlahBarang.value || jumlah <= 0) {
     
-    //alert("Jumlah barang harus lebih dari 0");
+    tampilkanAlert("Jumlah barang harus lebih dari 0");
     
     jumlahBarang.focus();
     
@@ -1592,18 +1300,65 @@ modalPengaturan.addEventListener("click", (event) => {
 document.addEventListener("DOMContentLoaded", async () => {
   
   // Awalnya tampilkan bagian koneksi
-  /*
+  
   bagianKoneksi.hidden = true;
   bagianTransaksi.hidden = false;
-  
-  /**/
+  /*
   bagianKoneksi.hidden = false;
-  bagianTransaksi.hidden = true;
+  bagianTransaksi.hidden = true;*/
   
   // Coba hubungkan printer yang pernah diizinkan
   await koneksiOtomatis();
   
 });
+
+
+
+
+function tampilkanAlert(pesan, judul = "Informasi") {
+  alertJudul.textContent = judul;
+  alertPesan.textContent = pesan;
+  
+  modalAlert.classList.add("aktif");
+}
+
+function tutupAlert() {
+  modalAlert.classList.remove("aktif");
+}
+
+btnAlertOK.addEventListener("click", tutupAlert);
+
+
+
+
+function tampilkanKonfirmasi(pesan, judul = "Konfirmasi") {
+  return new Promise((resolve) => {
+    alertJudul.textContent = judul;
+    alertPesan.textContent = pesan;
+    
+    btnAlertOK.textContent = "Ya, lanjutkan";
+    btnAlertBatal.style.display = "block";
+    
+    modalAlert.classList.add("aktif");
+    
+    btnAlertOK.onclick = () => {
+      modalAlert.classList.remove("aktif");
+      btnAlertBatal.style.display = "none";
+      btnAlertOK.textContent = "Mengerti";
+      resolve(true);
+    };
+    
+    btnAlertBatal.onclick = () => {
+      modalAlert.classList.remove("aktif");
+      btnAlertBatal.style.display = "none";
+      btnAlertOK.textContent = "Mengerti";
+      resolve(false);
+    };
+  });
+}
+
+
+
 
 btnBagiAplikasi.addEventListener("click", () => {
   bagikanAplikasi();
@@ -1621,7 +1376,7 @@ async function bagikanAplikasi() {
   if (navigator.share) {
     try {
       await navigator.share({
-        title: "KasirCetak",
+        title: "Aplikasi KasirCetak",
         text: pesan
       });
     } catch (error) {
@@ -1631,7 +1386,7 @@ async function bagikanAplikasi() {
     }
   } else {
     await navigator.clipboard.writeText(pesan);
-    //modalAlert("Berhasil disalin", "Link aplikasi KasirCetak berhasil disalin dan siap dibagikan!", "Tutup");
+    tampilkanAlert("Link aplikasi KasirCetak berhasil disalin dan siap dibagikan!", "Berhasil Disalin");
   }
 }
 

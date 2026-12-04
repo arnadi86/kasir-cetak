@@ -17,7 +17,7 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: var(--bg);
+  background: var(--blue);
   color: var(--black);
   min-height: 100dvh;
 }
@@ -94,6 +94,8 @@ header #btnMenu {
 
 main {
   padding: 0;
+  background: var(--bg);
+  min-height: calc(100dvh - 40px);
 }
 
 .col {
@@ -160,34 +162,30 @@ button:disabled {
 
 
 .transaksi-box {
-  background: var(--bg);/*
-  border-radius: 14px;*//*
-  padding: 15px 10px 20px;*
-  margin-top: 0;/*
-  box-shadow: 0 3px 12px rgba(0,0,0,0.06);*/
-  
+  background: var(--bg);
   display: flex;
-  justify-content: space-between;/*
-  gap: 10px;*/
-  
+  justify-content: space-between;
   position: relative;
-  width: 100%;
-  
-  min-height: calc(100dvh - 40px);
+  width: 100%;/*
+  min-height: calc(100dvh - 40px);*/
+  height: auto;
 }
 
 .transaksi-box > div {
   width: 100%;
   position: relative;
   padding: 10px;
+  height: 100%;
+  min-height: 50dvh;
 }
 
 .transaksi-box > div:nth-child(1) ul {
   list-style: none;
   border: 10px solid #fff;
   box-shadow: 0 0 0 1px #cbd5e1;
-  min-height: 40dvh;
-  max-height: 40dvh;
+  height: 100%;
+  min-height: calc(40dvh + 1px);
+  max-height: calc(40dvh + 1px);
   position: relative;
   overflow-y: auto;
   border-radius: 8px;
@@ -219,19 +217,27 @@ button:disabled {
 
 .transaksi-box label {
   display: block;
-  font-size: 13px;
-  margin: 12px 0 6px;
+  font-size: 13px;/*
+  margin: 12px 0 6px;*/
+  margin: 0 0 3px;
   color: var(--gray);
 }
 
 .transaksi-box input {
-  width: 100%;
-  padding: 13px 10px;
+  width: 100%;/*
+  padding: 13px 10px;*/
+  padding: 11px 10px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 15px;
-  outline: none;
-  margin-bottom: 4px;
+  outline: none;/*;
+  margin-bottom: 4px;*/
+  margin-bottom: 12px;
+}
+
+/** baris baru **/
+.transaksi-box input#jumlahBarang {
+  margin-bottom: 0;
 }
 
 .transaksi-box input:focus {
@@ -245,11 +251,11 @@ button:disabled {
 
 #daftarBarang > li {
   position: relative;
-}
+}/*
 .tobel, .ukem {
   display: block;
   text-align: center;
-}
+}*/
 
 .transaksi-box .btn-hapus {
   width: 15px;
@@ -276,7 +282,7 @@ button:disabled {
   border-top: 1px solid #e2e8f0;
   margin: 22px 0;
 }
-
+/*
 .total-box {
   margin-top: 20px;
   padding: 15px;
@@ -284,22 +290,62 @@ button:disabled {
   border-radius: 10px 8px;
   position: absolute;
   top: 45dvh;
-  left: 6px;/*
-  transform: translateX(-52.5%);*/
+  left: 6px;
   width: 98%;
   box-shadow: 0 0 0 1px #cbd5e1;
+}*/
+
+#btnCetakStruk, #btnKosongkan {
+  margin-bottom: 10px;
+}
+
+.total-box {
+  text-align: center;
+  color: var(--white);
+  background: var(--blue);
+  padding: 15px 50px;
+  margin: 0 10px;
+  border-radius: 8px;
+}
+
+.total-box .tobel {
+  margin-bottom: 16px;
+}
+
+.total-box label {
+  display: block;
 }
 
 .total-box input {
-  margin-bottom: 12px;
+  font-size: 25px;
+  font-weight: 650;
+  margin: 12px 0;
+  display: block;
+  text-align: center;
+  width: 100%;
+  height: 60px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  outline: none;
 }
 
+.total-box input::placeholder {
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.total-box input:focus {
+  border-color: var(--black);
+}
+
+/*
 .total-box div {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
-}
+}*/
 
 .total-box strong {
   font-size: 17px;
@@ -360,7 +406,7 @@ button:disabled {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--blue);
   z-index: 2000;
 
   align-items: center;
@@ -370,7 +416,7 @@ button:disabled {
 }
 
 .modal-pengaturan.aktif {
-  display: flex;
+  display: block;
 }
 
 .modal-konten {
@@ -488,6 +534,11 @@ button:disabled {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   box-sizing: border-box;
+  outline: none;
+}
+
+.modal-body input:focus {
+  border-color: var(--blue);
 }
 
 .modal-footer {
@@ -551,4 +602,78 @@ button:disabled {
 
 #hasilAutocomplete li:active {
   background: var(--bg);
+}
+
+
+.modal-alert {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.modal-alert.aktif {
+  display: flex;
+}
+
+.alert-box {
+  width: 100%;
+  max-width: 320px;
+  background: #fff;
+  color: #333;
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: alertMuncul 0.2s ease;
+}
+
+.alert-ikon {
+  font-size: 42px;
+  color: #1688c9;
+  margin-bottom: 12px;
+}
+
+.alert-box h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.alert-box p {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.alert-box button {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  background: #1688c9;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.alert-tombol {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@keyframes alertMuncul {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

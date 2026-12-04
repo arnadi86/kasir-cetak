@@ -6,17 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <meta name="theme-color" content="#0d6efd">
   <title>KasirCetak</title>
-  <meta name="description" content="Aplikasi kasir sederhana dan cetak struk.">
+  <meta name="description" content="KasirCetak - Aplikasi kasir untuk membantu menghitung dan cetak struk transaksi lebih mudah!">
   <link rel="icon" type="image/png" sizes="48x48" href="./icons/icon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="KasirCetak">
-  <meta property="og:description" content="Aplikasi kasir sederhana dan cetak struk.">
+  <meta property="og:description" content="KasirCetak - Aplikasi kasir untuk membantu menghitung dan cetak struk transaksi lebih mudah!">
   <meta property="og:url" content="https://arnadi86.github.io/kasir-cetak/">
   <meta property="og:image" content="https://arnadi86.github.io/kasir-cetak/og-pw-kasir-cetak.png">
-  <meta property="og:image:width" content="1254">
-  <meta property="og:image:height" content="1254">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./fontawesome/css/all.min.css">
@@ -57,120 +57,92 @@
   <section id="bagianKoneksi" class="printer-box">
     
     <!-- Isi koneksi printer yang sudah ada tetap di sini -->
-      <div class="printer-icon">🖨️</div>
+    <div class="printer-icon">🖨️</div>
       
-      <h3>Hubungkan Printer</h3>
+    <h3>Hubungkan Printer</h3>
       
-      <p id="statusPrinter">
-        Printer belum terhubung
-      </p>
+    <p id="statusPrinter">
+      Printer belum terhubung
+    </p>
       
-      <button id="btnHubungkan">
-        Cari Printer Bluetooth
-      </button>
+    <button id="btnHubungkan">
+      Cari Printer Bluetooth
+    </button>
       
-      <button id="btnPutus" disabled>
-        Putuskan Koneksi
-      </button>
-      
-      <!--<button id="btnTesCetak" disabled>
-        Tes Cetak
-      </button>
-      
-      <div id="hasilKoneksi"></div>-->
+    <button id="btnPutus" disabled>
+      Putuskan Koneksi
+    </button>
     
   </section>
   
   <!-- BAGIAN TRANSAKSI -->
   <section id="bagianTransaksi" class="transaksi-box" hidden>
-    
-    <!-- Isi transaksi yang sudah kita buat tetap di sini -->
-  <!-- IDENTITAS TOKO -->
-  <!--
-    <h3>Informasi Toko</h3>
-  
-    <label>Nama toko</label>
-    <input type="text" id="namaToko"
-      placeholder="Contoh: HB MART"
-      value="HB MART">
-  
-    <label>Alamat toko</label>
-    <input type="text" id="alamatToko"
-      placeholder="Alamat toko">
-  
-    <label>Nomor telepon</label>
-    <input type="text" id="teleponToko"
-      placeholder="Nomor telepon">
-  
-    <hr>
-    -->
 
-  <div>
+    <div>
   
-    <h3>Daftar Belanja</h3>
+      <h3>Daftar Belanja</h3>
+      
+      <ul id="daftarBarang">
+        <li class="kosong">Belum ada barang</li>
+      </ul>
+      
+    <button id="btnKosongkan">
+      <i class="fa-solid fa-trash"></i>
+      Transaksi
+    </button>
+      
+      <!--<div class="total-box">
+        <div class="tobel">
+          <strong id="totalBelanja">Total Belanja Rp0</strong>
+        </div>
     
-    <ul id="daftarBarang">
-      <li class="kosong">Belum ada barang</li>
-    </ul>
+        <label>Uang tunai</label>
+        <input type="text" inputmode="numeric" id="uangTunai"
+          placeholder="Jumlah uang">
     
-    <div class="total-box">
-      <div class="tobel">
-        <!--<span>Total Belanja</span>-->
-        <strong id="totalBelanja">Total Belanja Rp0</strong>
-      </div>
-  
-      <label>Uang tunai</label>
-      <input type="number" id="uangTunai"
-        placeholder="Jumlah uang">
-  
-      <div class="ukem">
-        <!--<span>Kembalian</span>-->
-        <strong id="uangKembalian">Kembalian Rp0</strong>
-      </div>
+        <div class="ukem">
+          <strong id="uangKembalian">Kembalian Rp0</strong>
+        </div>
+      </div>-->
+    
     </div>
     
-  </div>
-
+    
 
 <div>
   
     <h3>Tambah Barang</h3>
-  
-    <!--<label>Nama barang</label>
-    <input type="text" id="namaBarang"
-      placeholder="Nama barang">-->
       
-<label>Nama barang</label>
-
-<div class="autocomplete-container">
-  <input type="text" id="namaBarang"
-    placeholder="Nama barang"
-    autocomplete="off">
-
-  <ul id="hasilAutocomplete"></ul>
-</div>
+    <label>Nama barang</label>
+    <div class="autocomplete-container">
+      <input type="text" id="namaBarang"
+        placeholder="Nama barang"
+        autocomplete="off">
+    
+      <ul id="hasilAutocomplete"></ul>
+    </div>
     
     <label>Harga satuan</label>
-    <input type="number" id="hargaBarang"
-        placeholder="Contoh: 15000">
+    <input type="text" inputmode="numeric" id="hargaBarang"
+        placeholder="Contoh: 15.000">
         
     <label>Jumlah</label>
-    <input type="number" id="jumlahBarang"
+    <input type="text" inputmode="numeric" id="jumlahBarang"
         placeholder="Jumlah barang" value="1">
   
     <button id="btnTambahBarang">
       <i class="fa-solid fa-plus"></i>
-      Barang
+      Tambah Barang
     </button>
   
-    <hr>
+    <hr hidden>
     
   <button id="btnCetakStruk">
     <i class="fa-solid fa-print"></i>
       Cetak Struk
     </button>
     
-    <button id="btnKosongkan">
+    <button id="btnKosongkan" hidden>
       <i class="fa-solid fa-trash"></i>
      Transaksi
     </button>
@@ -178,6 +150,32 @@
 </div>
   
   </section>
+  
+  
+  
+  <section>
+          <div class="total-box">
+        <div class="tobel">
+          <!--<span>Total Belanja</span>-->
+          <strong id="totalBelanja">Total Belanja Rp0</strong>
+        </div>
+    
+        <label>Uang tunai</label>
+        <input type="text" inputmode="numeric" id="uangTunai"
+          placeholder="Jumlah uang">
+    
+        <div class="ukem">
+          <!--<span>Kembalian</span>-->
+          <strong id="uangKembalian">Kembalian Rp0</strong>
+        </div>
+      </div>
+  </section>
+  
+  
+  
+  
+  
+  
   
 <!-- MODAL PENGATURAN TOKO -->
 <div id="modalPengaturan" class="modal-pengaturan">
@@ -267,7 +265,8 @@
         placeholder="Contoh: 20 kg"
       >
       <input
-        type="number"
+        type="text"
+        inputmode="numeric"
         id="inputHargaData"
         placeholder="Contoh: 250000"
       >
@@ -287,6 +286,27 @@
   </div>
 </div>
 
+
+<div id="modalAlert" class="modal-alert">
+  <div class="alert-box">
+    <div id="alertIkon" class="alert-ikon">
+      <i class="fa-solid fa-circle-info"></i>
+    </div>
+    
+    <h3 id="alertJudul">Informasi</h3>
+    <p id="alertPesan"></p>
+    
+    <div class="alert-tombol">
+      <button id="btnAlertBatal" type="button">
+        Batal
+      </button>
+      
+      <button id="btnAlertOK" type="button">
+        Mengerti
+      </button>
+    </div>
+  </div>
+</div>
 
 
   <script src="./script.js"></script>
