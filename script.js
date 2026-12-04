@@ -11,6 +11,7 @@ const btnAlertBatal = document.getElementById("btnAlertBatal");
 
 const bagianKoneksi = document.getElementById("bagianKoneksi");
 const bagianTransaksi = document.getElementById("bagianTransaksi");
+const bagianUangTunai = document.getElementById("bagianUangTunai");
 
 const btnHubungkan = document.getElementById("btnHubungkan");
 const btnPutus = document.getElementById("btnPutus");
@@ -483,6 +484,7 @@ async function koneksiOtomatis() {
     
     bagianKoneksi.hidden = true;
     bagianTransaksi.hidden = false;
+    bagianUangTunai.hidden = false;
     
     btnHubungkan.disabled = true;
     btnPutus.disabled = false;
@@ -509,6 +511,7 @@ async function koneksiOtomatis() {
     
     bagianKoneksi.hidden = false;
     bagianTransaksi.hidden = true;
+    bagianUangTunai.hidden = true;
     
     statusPrinter.textContent =
       "Printer belum terhubung";
@@ -526,8 +529,9 @@ async function koneksiOtomatis() {
 
 function aturStatusTerputus() {
   
-bagianKoneksi.hidden = false;
-bagianTransaksi.hidden = true;
+  bagianKoneksi.hidden = false;
+  bagianTransaksi.hidden = true;
+  bagianUangTunai.hidden = true;
 
   statusPrinter.textContent = "Printer terputus";
 
@@ -646,6 +650,7 @@ btnHubungkan.addEventListener("click", async () => {
     
     bagianKoneksi.hidden = true;
     bagianTransaksi.hidden = false;
+    bagianUangTunai.hidden = false;
 
     btnHubungkan.disabled = true;
     btnPutus.disabled = false;
@@ -1300,12 +1305,14 @@ modalPengaturan.addEventListener("click", (event) => {
 document.addEventListener("DOMContentLoaded", async () => {
   
   // Awalnya tampilkan bagian koneksi
-  
+  /*
   bagianKoneksi.hidden = true;
   bagianTransaksi.hidden = false;
-  /*
+  bagianUangTunai.hidden = false;
+  /**/
   bagianKoneksi.hidden = false;
-  bagianTransaksi.hidden = true;*/
+  bagianTransaksi.hidden = true;
+  bagianUangTunai.hidden = true;
   
   // Coba hubungkan printer yang pernah diizinkan
   await koneksiOtomatis();
