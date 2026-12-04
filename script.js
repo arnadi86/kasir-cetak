@@ -239,7 +239,7 @@ alamatToko.addEventListener("input", () => {
   formatTeks(alamatToko);
 });
 
-function tambahDataBarang() {D
+function tambahDataBarang() {
   const nama = inputNamaData .value.trim();
   const ukuran = document.getElementById("inputUkuranData").value.trim();
   const harga = Number(document.getElementById("inputHargaData").value);
