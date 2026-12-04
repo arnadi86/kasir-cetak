@@ -5,7 +5,7 @@
   "description": "Aplikasi kasir sederhana dan cetak struk",
   "lang": "id-ID",
   "dir": "ltr",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

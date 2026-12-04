@@ -1592,13 +1592,13 @@ modalPengaturan.addEventListener("click", (event) => {
 document.addEventListener("DOMContentLoaded", async () => {
   
   // Awalnya tampilkan bagian koneksi
-  
+  /*
   bagianKoneksi.hidden = true;
   bagianTransaksi.hidden = false;
   
-  /*
+  /**/
   bagianKoneksi.hidden = false;
-  bagianTransaksi.hidden = true;*/
+  bagianTransaksi.hidden = true;
   
   // Coba hubungkan printer yang pernah diizinkan
   await koneksiOtomatis();
