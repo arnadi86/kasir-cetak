@@ -62,6 +62,15 @@ namaBarang.addEventListener("focusin", () => {
 
 uangTunai.addEventListener("focusin", () => {
   uangTunai.select();
+  bagianTransaksi.hidden = true;
+  btnKosongkan.hidden = true;
+});
+
+uangTunai.addEventListener("focusout", () => {
+  setTimeout(() => {
+    bagianTransaksi.hidden = false;
+    btnKosongkan.hidden = false;
+  }, 50);
 });
   
 namaBarang.addEventListener("input", () => {
@@ -228,8 +237,27 @@ function tambahDataBarang() {
   const ukuran = document.getElementById("inputUkuranData").value.trim();
   const harga = Number(document.getElementById("inputHargaData").value);
   
+  /*
   if (!nama || !ukuran || !harga) {
     tampilkanAlert("Lengkapi semua data barang!");
+    return;
+  }*/
+  
+  if (!nama) {
+    inputNamaData.focus();
+    tampilkanAlert("Masukkan nama barang!");
+    return;
+  }
+  
+  if (!ukuran) {
+    inputUkuranData.focus();
+    tampilkanAlert("Masukkan ukiran barang!");
+    return;
+  }
+  
+  if (!harga) {
+    inputHargaData.focus();
+    tampilkanAlert("Masukkan harga barang!");
     return;
   }
   
@@ -790,27 +818,30 @@ btnCetakStruk.addEventListener("click", async () => {
     }, 0);
 
     const tunai = Number(uangTunai.value.replace(/\./g, "")) || 0;
-
+    
+    if (tunai === 0) {
+      uangTunai.focus();
+      return;
+    }
+      
     if (tunai < total) {
       throw new Error("Uang tunai masih kurang");
     }
 
     btnCetakStruk.disabled = true;
     btnCetakStruk.textContent = "Mencetak...";
-    
-    //mulaiSuaraPrinter();
 
     // ESC/POS: inisialisasi printer
     
-await kirimDataPrinter(new Uint8Array([0x1B, 0x40]));
-
-// Posisi tengah
-await kirimDataPrinter(new Uint8Array([0x1B, 0x61, 0x01]));
-
-// Buat dan kirim logo
-const pengaturan = JSON.parse(
-  localStorage.getItem("pengaturanToko") || "{}"
-);
+    await kirimDataPrinter(new Uint8Array([0x1B, 0x40]));
+    
+    // Posisi tengah
+    await kirimDataPrinter(new Uint8Array([0x1B, 0x61, 0x01]));
+    
+    // Buat dan kirim logo
+    const pengaturan = JSON.parse(
+      localStorage.getItem("pengaturanToko") || "{}"
+    );
 
     await kirimDataPrinter(new Uint8Array([
       0x1B, 0x40
@@ -859,11 +890,9 @@ const pengaturan = JSON.parse(
 
 });
 
-btnKosongkan.addEventListener("click", () => {
+btnKosongkan.addEventListener("click", async () => {
   
-  const yakin = confirm(
-    "Yakin ingin mengosongkan semua barang dalam transaksi ini?"
-  );
+  const yakin = await tampilkanKonfirmasi("Yakin ingin mengosongkan semua barang dalam transaksi ini?");
   
   if (!yakin) return;
   
@@ -1198,9 +1227,9 @@ btnTambahBarang.addEventListener("click", () => {
   // Memeriksa input
   if (!nama) {
     
-    tampilkanAlert("Nama barang harus diisi");
-    
     namaBarang.focus();
+    
+    tampilkanAlert("Nama barang harus diisi");
     
     return;
     
@@ -1208,9 +1237,9 @@ btnTambahBarang.addEventListener("click", () => {
   
   if (!hargaBarang.value || harga <= 0) {
     
-    tampilkanAlert("Harga barang harus lebih dari 0");
-    
     hargaBarang.focus();
+    
+    tampilkanAlert("Harga barang harus lebih dari 0");
     
     return;
     
@@ -1218,9 +1247,9 @@ btnTambahBarang.addEventListener("click", () => {
   
   if (!jumlahBarang.value || jumlah <= 0) {
     
-    tampilkanAlert("Jumlah barang harus lebih dari 0");
-    
     jumlahBarang.focus();
+    
+    tampilkanAlert("Jumlah barang harus lebih dari 0");
     
     return;
     
@@ -1320,17 +1349,25 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 
-
+let elemenFokusSebelumnya = null;
 
 function tampilkanAlert(pesan, judul = "Informasi") {
+  elemenFokusSebelumnya = document.activeElement;
+  
   alertJudul.textContent = judul;
   alertPesan.textContent = pesan;
   
   modalAlert.classList.add("aktif");
+  btnAlertBatal.hidden = true;
 }
 
 function tutupAlert() {
   modalAlert.classList.remove("aktif");
+  btnAlertBatal.hidden = false;
+  
+  if (elemenFokusSebelumnya) {
+    elemenFokusSebelumnya.focus();
+  }
 }
 
 btnAlertOK.addEventListener("click", tutupAlert);
