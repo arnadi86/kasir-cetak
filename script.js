@@ -11,6 +11,7 @@ const btnAlertBatal = document.getElementById("btnAlertBatal");
 
 const bagianKoneksi = document.getElementById("bagianKoneksi");
 const bagianTransaksi = document.getElementById("bagianTransaksi");
+const bagianTombol = document.getElementById("bagianTombol");
 const bagianUangTunai = document.getElementById("bagianUangTunai");
 
 const btnHubungkan = document.getElementById("btnHubungkan");
@@ -1337,10 +1338,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   /*
   bagianKoneksi.hidden = true;
   bagianTransaksi.hidden = false;
+  bagianTombol.hidden = false;
   bagianUangTunai.hidden = false;
   /**/
   bagianKoneksi.hidden = false;
   bagianTransaksi.hidden = true;
+  bagianTombol.hidden = true;
   bagianUangTunai.hidden = true;
   
   // Coba hubungkan printer yang pernah diizinkan
