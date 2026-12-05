@@ -184,6 +184,9 @@ btnDataBarang.addEventListener("click", () => {
 });
 
 btnTutupDataBarang.addEventListener("click", () => {
+  inputNamaData.value = "";
+  inputUkuranData.value = "";
+  inputHargaData.value = "";
   modalDataBarang.classList.remove("aktif");
 });
 
@@ -237,13 +240,7 @@ alamatToko.addEventListener("input", () => {
 function tambahDataBarang() {
   const nama = inputNamaData .value.trim();
   const ukuran = document.getElementById("inputUkuranData").value.trim();
-  const harga = Number(document.getElementById("inputHargaData").value);
-  
-  /*
-  if (!nama || !ukuran || !harga) {
-    tampilkanAlert("Lengkapi semua data barang!");
-    return;
-  }*/
+  const harga = Number(document.getElementById("inputHargaData").value.replace(/\./g, ""));
   
   if (!nama) {
     inputNamaData.focus();
@@ -356,7 +353,9 @@ function tampilkanDataBarang() {
       
       inputNamaData.value = barang.nama.replace(` ${barang.ukuran}`, "");
       inputUkuranData.value = barang.ukuran;
-      inputHargaData.value = barang.harga;
+      inputHargaData.value = formatRupiah(barang.harga).replace("Rp", "");
+      
+      inputNamaData.focus();
       
       btnSimpanDataBarang.textContent = "Perbarui";
     });
@@ -1310,15 +1309,15 @@ if ("serviceWorker" in navigator) {
 document.addEventListener("DOMContentLoaded", async () => {
   
   // Awalnya tampilkan bagian koneksi
-  /*
+  
   bagianKoneksi.hidden = true;
   bagianTransaksi.hidden = false;
   bagianTombol.hidden = false;
   bagianUangTunai.hidden = false;
-  /**/
+  /*
   bagianKoneksi.hidden = false;
   bagianTransaksi.hidden = true;
   bagianTombol.hidden = true;
-  bagianUangTunai.hidden = true;
+  bagianUangTunai.hidden = true;*/
   
 });
