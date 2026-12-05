@@ -513,6 +513,7 @@ async function koneksiOtomatis() {
     
     bagianKoneksi.hidden = true;
     bagianTransaksi.hidden = false;
+    bagianTombol.hidden = false;
     bagianUangTunai.hidden = false;
     
     btnHubungkan.disabled = true;
@@ -540,6 +541,7 @@ async function koneksiOtomatis() {
     
     bagianKoneksi.hidden = false;
     bagianTransaksi.hidden = true;
+    bagianTombol.hidden = true;
     bagianUangTunai.hidden = true;
     
     statusPrinter.textContent =
@@ -560,6 +562,7 @@ function aturStatusTerputus() {
   
   bagianKoneksi.hidden = false;
   bagianTransaksi.hidden = true;
+  bagianTombol.hidden = true;
   bagianUangTunai.hidden = true;
 
   statusPrinter.textContent = "Printer terputus";
@@ -679,6 +682,7 @@ btnHubungkan.addEventListener("click", async () => {
     
     bagianKoneksi.hidden = true;
     bagianTransaksi.hidden = false;
+    bagianTombol.hidden = false;
     bagianUangTunai.hidden = false;
 
     btnHubungkan.disabled = true;
