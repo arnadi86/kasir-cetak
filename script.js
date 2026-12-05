@@ -419,6 +419,50 @@ if (!navigator.bluetooth) {
 // MENCARI PRINTER YANG PERNAH DIIZINKAN
 // ===================================
 
+/*** kode baru **/
+async function cariPrinterTersimpan() {
+  
+  tampilkanDebug("Memeriksa Bluetooth...");
+  
+  if (!navigator.bluetooth) {
+    tampilkanDebug("Web Bluetooth tidak tersedia");
+    return null;
+  }
+  
+  try {
+    
+    const daftarPerangkat =
+      await navigator.bluetooth.getDevices();
+    
+    tampilkanDebug(
+      "Jumlah perangkat: " + daftarPerangkat.length
+    );
+    
+    daftarPerangkat.forEach(device => {
+      tampilkanDebug("Nama: " + device.name);
+    });
+    
+    const printer = daftarPerangkat.find(device =>
+      device.name &&
+      device.name.startsWith("RPP02N")
+    );
+    
+    tampilkanDebug(
+      printer ?
+      "PRINTER DITEMUKAN!" :
+      "PRINTER TIDAK DITEMUKAN!"
+    );
+    
+    return printer || null;
+    
+  } catch (error) {
+    
+    tampilkanDebug("ERROR: " + error.message);
+    return null;
+    
+  }
+}
+/*** kode lama
 async function cariPrinterTersimpan() {
   
   if (!navigator.bluetooth) {
@@ -429,11 +473,25 @@ async function cariPrinterTersimpan() {
     
     const daftarPerangkat =
       await navigator.bluetooth.getDevices();
+      
+/// bagian debug printer
+tampilkanDebug("Jumlah perangkat: " + daftarPerangkat.length);
+
+daftarPerangkat.forEach(device => {
+  tampilkanDebug("Nama: " + device.name);
+});
+/// batas debug printer
     
     const printer = daftarPerangkat.find(device =>
       device.name &&
       device.name.startsWith("RPP02N")
     );
+    
+/// bagian debug printer
+tampilkanDebug(
+  printer ? "PRINTER DITEMUKAN!" : "PRINTER TIDAK DITEMUKAN!"
+);
+/// batas debug printer
     
     return printer || null;
     
@@ -449,6 +507,7 @@ async function cariPrinterTersimpan() {
   }
   
 }
+*/
 
 // ===================================
 // KONEKSI OTOMATIS PRINTER
@@ -877,6 +936,8 @@ btnCetakStruk.addEventListener("click", async () => {
     
     uangTunai.value = "";
     
+    sertakanCatatan.checked = false;
+    
     tampilkanDaftarBarang();
     
     tampilkanAlert("Struk berhasil dicetak!");
@@ -901,6 +962,8 @@ btnKosongkan.addEventListener("click", async () => {
   const yakin = await tampilkanKonfirmasi("Yakin ingin mengosongkan semua barang dalam transaksi ini?");
   
   if (!yakin) return;
+  
+  sertakanCatatan.checked = false;
   
   // Kosongkan daftar barang
   dataTransaksi = [];
@@ -1356,6 +1419,12 @@ modalPengaturan.addEventListener("click", (event) => {
 document.addEventListener("DOMContentLoaded", async () => {
   
   // Awalnya tampilkan bagian koneksi
+  /*
+  bagianKoneksi.hidden = true;
+  bagianTransaksi.hidden = false;
+  bagianTombol.hidden = false;
+  bagianUangTunai.hidden = false;
+  /**/
   bagianKoneksi.hidden = false;
   bagianTransaksi.hidden = true;
   bagianTombol.hidden = true;
@@ -1461,4 +1530,14 @@ if ("serviceWorker" in navigator) {
       console.error("Service Worker gagal:", error);
     }
   });
+}
+
+
+
+
+function tampilkanDebug(pesan) {
+  const debug = document.getElementById("debugPrinter");
+  
+  debug.style.display = "block";
+  debug.textContent += pesan + "\n";
 }
