@@ -99,7 +99,7 @@ main {
   padding: 0;
   background: var(--bg);
   min-height: calc(100dvh - 30px);
-  height: 100%;
+  max-height: 100dvh;
 }
 
 .col {
@@ -218,7 +218,6 @@ button:disabled {
   margin-bottom: 22px;
 }
 
-/** baris baru **/
 .transaksi-box input#jumlahBarang {
   margin-bottom: 0;
 }
@@ -290,7 +289,7 @@ button:disabled {
   border: solid 1px var(--white);
   color: var(--white);
   background: var(--green);
-  margin: 0 auto 5px;
+  margin: 0 auto 10px;
   padding: 4px 10px;
   width: auto;
 }
@@ -320,21 +319,23 @@ button:disabled {
   padding: 0;
 }
 
+#bagianUangTunai {
+  padding: 0 10px 5px;
+  background: var(--bg);
+}
+
 .total-box {
   text-align: center;
   color: var(--white);
   background: var(--black);
   padding: 20px 50px;
-  margin: 10px 0 0;
+  margin: 10px auto 10px;
   border-radius: 8px;
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  top: 0;
+  position: relative;
 }
 
 .total-box .tobel {
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .total-box label {
