@@ -1,4 +1,3 @@
-
 // ===================================
 // ELEMEN HTML
 // ===================================
@@ -13,10 +12,10 @@ const bagianKoneksi = document.getElementById("bagianKoneksi");
 const bagianTransaksi = document.getElementById("bagianTransaksi");
 const bagianTombol = document.getElementById("bagianTombol");
 const bagianUangTunai = document.getElementById("bagianUangTunai");
+const sertakanCatatan = document.getElementById("sertakanCatatan");
 
 const btnHubungkan = document.getElementById("btnHubungkan");
 const btnPutus = document.getElementById("btnPutus");
-//const btnTesCetak = document.getElementById("btnTesCetak");
 
 const inputNamaData = document.getElementById("inputNamaData")
 
@@ -35,7 +34,6 @@ const btnCetakStruk = document.getElementById("btnCetakStruk");
 const btnKosongkan = document.getElementById("btnKosongkan");
 
 const statusPrinter = document.getElementById("statusPrinter");
-//const hasilKoneksi = document.getElementById("hasilKoneksi");
 
 const namaBarang = document.getElementById("namaBarang");
 const hargaBarang = document.getElementById("hargaBarang");
@@ -46,6 +44,7 @@ const btnTambahBarang = document.getElementById("btnTambahBarang");
 const daftarBarang = document.getElementById("daftarBarang");
 const totalBelanja = document.getElementById("totalBelanja");
 
+const pIlihUangPas = document.getElementById("pilihUangPas");
 const uangTunai = document.getElementById("uangTunai");
 const uangKembalian = document.getElementById("uangKembalian");
 
@@ -56,6 +55,8 @@ const btnTutupDataBarang = document.getElementById("btnTutupDataBarang");
 const hasilAutocomplete = document.getElementById("hasilAutocomplete");
   
 const cariDataBarang = document.getElementById("cariDataBarang");
+
+pIlihUangPas.addEventListener("click", uangPas);
   
 namaBarang.addEventListener("focusin", () => {
   namaBarang.select();
@@ -976,6 +977,16 @@ function formatTeks(input) {
 // ===================================
 
 
+function uangPas() {
+  const totalUang = totalBelanja.textContent.split("Rp")[1];
+  if (totalUang === "0") {
+    tampilkanAlert("Belum ada traksaksi yang dapat diproses!");
+    return;
+  }
+  uangTunai.value = totalUang;
+  uangTunai.focus();
+}
+
 function buatIsiStruk() {
   const lebar = 40;
   let isi = "";
@@ -1072,14 +1083,14 @@ function buatIsiStruk() {
   dataTransaksi.forEach((barang, index) => {
     const subtotal = barang.harga * barang.jumlah;
 
-    isi += index + ". " + barang.nama + "\n";
+    isi += barang.nama + "\n";
 
     const rincian = Number(barang.harga).toLocaleString("id-ID") +
       " x " + barang.jumlah;
 
     const nominal = Number(subtotal).toLocaleString("id-ID");
 
-    isi += "  " + barisKanan(rincian, nominal);
+    isi += barisKanan(rincian, nominal);
   });
 
   // Perhitungan pembayaran
@@ -1097,6 +1108,12 @@ function buatIsiStruk() {
   isi += barisKanan("TUNAI", formatRupiah(tunai));
   isi += barisKanan("KEMBALI", formatRupiah(kembalian));
   isi += garis + "\n";
+  
+  if (sertakanCatatan.checked) {
+    isi += "\n";
+    isi += tengah("Barang yang sudah dibeli");
+    isi += tengah("boleh ditukar sesuai kesepakatan.") + "\n";
+  }
 
   isi += tengah("Terima kasih") + "\n";
 
@@ -1339,16 +1356,16 @@ modalPengaturan.addEventListener("click", (event) => {
 document.addEventListener("DOMContentLoaded", async () => {
   
   // Awalnya tampilkan bagian koneksi
-  /*
+  
   bagianKoneksi.hidden = true;
   bagianTransaksi.hidden = false;
   bagianTombol.hidden = false;
   bagianUangTunai.hidden = false;
-  /**/
+  /*
   bagianKoneksi.hidden = false;
   bagianTransaksi.hidden = true;
   bagianTombol.hidden = true;
-  bagianUangTunai.hidden = true;
+  bagianUangTunai.hidden = true;*/
   
   // Coba hubungkan printer yang pernah diizinkan
   await koneksiOtomatis();

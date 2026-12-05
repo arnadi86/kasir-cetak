@@ -133,17 +133,23 @@
     <section id="bagianUangTunai">
       <div class="total-box">
         <div class="tobel">
-          <!--<span>Total Belanja</span>-->
           <strong id="totalBelanja">Total Belanja Rp0</strong>
         </div>
       
-        <label>Uang tunai</label>
+        <label>
+          <button id="pilihUangPas" type="button">Pilih Uang Pas</button>
+          Uang tunai
+        </label>
         <input type="text" inputmode="numeric" id="uangTunai" placeholder="Masukkan jumlah uang">
       
         <div class="ukem">
-          <!--<span>Kembalian</span>-->
           <strong id="uangKembalian">Kembalian Rp0</strong>
         </div>
+        
+        <label class="opsi-catatan">
+          <input type="checkbox" id="sertakanCatatan">
+          <span>Sertakan catatan barang dapat ditukar</span>
+        </label>
       </div>
     </section>
   
@@ -203,8 +209,6 @@
     
   </main>
 
-
-
   <div id="modalDataBarang" class="modal-pengaturan">
     <div class="modal-konten">
   
@@ -256,7 +260,6 @@
     </div>
   </div>
 
-
   <div id="modalAlert" class="modal-alert">
     <div class="alert-box">
       <div id="alertIkon" class="alert-ikon">
@@ -277,7 +280,6 @@
       </div>
     </div>
   </div>
-
 
   <script src="./script.js"></script>
 </body>

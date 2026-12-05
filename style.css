@@ -34,14 +34,12 @@ header {
   text-align: center;
   height: 40px;
   display: flex;
-  align-items: center;/*
-  flex-direction: column;*/
+  align-items: center;
   justify-content: space-between;
 }
 
 header h2 {
-  font-size: 20px;/*
-  margin-bottom: 5px;*/
+  font-size: 20px;
 }
 
 header p {
@@ -171,8 +169,7 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   position: relative;
-  width: 100%;/*
-  min-height: calc(100dvh - 40px);*/
+  width: 100%;
   height: auto;
 }
 
@@ -187,16 +184,11 @@ button:disabled {
 .transaksi-box > div:nth-child(1) ul {
   list-style: none;
   border: 10px solid #fff;
-  box-shadow: 0 0 0 1px #cbd5e1;/*
-  height: calc(40dvh + 1px);
-  min-height: calc(40dvh + 1px);
-  max-height: calc(40dvh + 1px);*/
+  box-shadow: 0 0 0 1px #cbd5e1;
   height: 265px;
-  
   position: relative;
   overflow-y: auto;
   border-radius: 8px;
-  margin-left: -4px;
   width: calc(100% + 10px);
   background: #fff;
 }
@@ -209,11 +201,7 @@ button:disabled {
   justify-content: space-between;
   border-bottom: 1px solid #eee;
   padding-right: 20px;
-}/*
-
-.transaksi-box > div:nth-child(1) .nomi:last-of-type {
-  border-bottom: 0;
-}*/
+}
 
 .transaksi-box h3 {
   font-size: 17px;
@@ -224,21 +212,18 @@ button:disabled {
 
 .transaksi-box label {
   display: block;
-  font-size: 13px;/*
-  margin: 12px 0 6px;*/
+  font-size: 13px;
   margin: 0 0 3px;
   color: var(--gray);
 }
 
 .transaksi-box input {
-  width: 100%;/*
-  padding: 13px 10px;*/
+  width: 100%;
   padding: 11px 10px;
   border: 1px solid rgba(0, 0, 0, 0.25);
   border-radius: 8px;
   font-size: 15px;
-  outline: none;/*;
-  margin-bottom: 4px;*/
+  outline: none;
   margin-bottom: 12px;
 }
 
@@ -258,11 +243,7 @@ button:disabled {
 
 #daftarBarang > li {
   position: relative;
-}/*
-.tobel, .ukem {
-  display: block;
-  text-align: center;
-}*/
+}
 
 .transaksi-box .btn-hapus {
   width: 15px;
@@ -289,21 +270,17 @@ button:disabled {
   border-top: 1px solid #e2e8f0;
   margin: 22px 0;
 }
-/*
-.total-box {
-  margin-top: 20px;
-  padding: 15px;
-  background: var(--bg);
-  border-radius: 10px 8px;
-  position: absolute;
-  top: 45dvh;
-  left: 6px;
-  width: 98%;
-  box-shadow: 0 0 0 1px #cbd5e1;
-}*/
 
 #btnTambahBarang, #btnCetakStruk, #btnKosongkan {
   margin-bottom: 0;
+}
+
+#btnTambahBarang {
+  background: var(--green);
+}
+
+#btnKosongkan {
+  background: var(--red);
 }
 
 .button-box {
@@ -318,12 +295,46 @@ button:disabled {
   position: relative;
 }
 
+#pilihUangPas {
+  border: solid 1px var(--white);
+  color: var(--white);
+  background: var(--green);
+  margin: 0 auto 5px;
+  padding: 4px 10px;
+  width: auto;
+}
+
+.opsi-catatan {
+  display: flex!important;
+  align-items: center;
+  justify-content: center!important;
+  gap: 6px;
+  font-size: 12px;
+  padding: 0;
+  margin: 0;
+  height: 18px;
+  margin-top: 10px;
+  border-radius: 4px;
+}
+
+.opsi-catatan #sertakanCatatan {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+.opsi-catatan span {
+  margin: 0;
+  padding: 0;
+}
+
 .total-box {
   text-align: center;
   color: var(--white);
-  background: var(--blue);
+  background: var(--black);
   padding: 15px 50px;
-  margin: 10px 0;
+  margin: 10px 0 0;
   border-radius: 8px;
   position: absolute;
   left: 10px;
@@ -332,7 +343,7 @@ button:disabled {
 }
 
 .total-box .tobel {
-  margin-bottom: 16px;
+  margin-bottom: 6px;
 }
 
 .total-box label {
@@ -342,11 +353,11 @@ button:disabled {
 .total-box input {
   font-size: 25px;
   font-weight: 650;
-  margin: 12px 0;
+  margin: 10px 0;
   display: block;
   text-align: center;
   width: 100%;
-  height: 60px;
+  height: 50px;
   padding: 0 10px;
   border-radius: 8px;
   border: 1px solid rgba(0, 0, 0, 0.25);
@@ -362,14 +373,6 @@ button:disabled {
   border-color: var(--black);
 }
 
-/*
-.total-box div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}*/
-
 .total-box strong {
   font-size: 17px;
 }
@@ -381,48 +384,10 @@ button:disabled {
   font-size: 14px;
 }
 
-
 /* Memastikan elemen hidden tidak ditampilkan */
 [hidden] {
   display: none !important;
 }
-
-/*
-/* ITEM PREVIEW */
-/*
-.item-preview {
-  padding: 10px 0;
-  border-bottom: 1px solid #e2e8f0;
-  position: relative;
-}
-
-.nama-item {
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 7px;
-}
-
-.rincian-item {
-  font-size: 13px;
-  color: var(--gray);
-}
-
-.harga-item {
-  display: block;
-  text-align: right;
-  font-size: 14px;
-  margin-top: 5px;
-}
-
-.hapus-item {
-  width: auto;
-  display: inline-block;
-  padding: 5px 10px;
-  margin-top: 7px;
-  font-size: 11px;
-  background: var(--red);
-}*/
-
 
 /* MODAL PENGATURAN TOKO */
 .modal-pengaturan {
@@ -431,10 +396,8 @@ button:disabled {
   inset: 0;
   background: var(--blue);
   z-index: 2000;
-
   align-items: center;
   justify-content: center;
-
   padding: 15px;
 }
 
@@ -466,8 +429,7 @@ button:disabled {
 .close {
   border: none;
   background: transparent;
-  color: var(--black);/*
-  font-size: 26px;*/
+  color: var(--black);
   cursor: pointer;
   width: 30px;
   height: 30px;
@@ -494,8 +456,7 @@ button:disabled {
 }
 
 .judul-data-barang {
-  padding: 6px 10px;/*
-  margin-bottom: 10px;*/
+  padding: 6px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;

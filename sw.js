@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "kasir-cetak-v1.0.18";
+const CACHE_NAME = "kasir-cetak-v1.0.19";
 
 const FILES_TO_CACHE = [
   "./",
