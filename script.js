@@ -1033,7 +1033,7 @@ function buatIsiStruk() {
   }
 
   // Header toko
-  isi += tengah(`.:::${toko}:::.`);
+  isi += tengah(`.::: ${toko} :::.`);
   
   if (alamat) isi += tengah(alamat);
   if (telepon) isi += tengah(telepon);
@@ -1072,14 +1072,14 @@ function buatIsiStruk() {
   dataTransaksi.forEach((barang, index) => {
     const subtotal = barang.harga * barang.jumlah;
 
-    isi += "* " + barang.nama + "\n";
+    isi += index + ". " + barang.nama + "\n";
 
     const rincian = Number(barang.harga).toLocaleString("id-ID") +
       " x " + barang.jumlah;
 
     const nominal = Number(subtotal).toLocaleString("id-ID");
 
-    isi += barisKanan(rincian, nominal);
+    isi += "  " + barisKanan(rincian, nominal);
   });
 
   // Perhitungan pembayaran
