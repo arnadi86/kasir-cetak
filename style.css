@@ -329,7 +329,7 @@ button:disabled {
   color: var(--white);
   background: var(--black);
   padding: 20px 50px;
-  margin: 10px auto 10px;
+  margin: 15px auto 10px;
   border-radius: 8px;
   position: relative;
 }
