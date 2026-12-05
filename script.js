@@ -286,7 +286,7 @@ function tambahDataBarang() {
     
     tampilkanAlert("Data barang berhasil diperbarui!");
   } else {
-    dataBarang.push(barang);
+    dataBarang.unshift(barang);
     tampilkanAlert("Barang berhasil disimpan!");
   }
 

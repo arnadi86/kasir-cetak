@@ -98,7 +98,8 @@ header #btnMenu {
 main {
   padding: 0;
   background: var(--bg);
-  min-height: calc(100dvh - 40px);
+  min-height: calc(100dvh - 30px);
+  height: 100%;
 }
 
 .col {
@@ -155,37 +156,28 @@ button:disabled {
   background: var(--red);
 }
 
-#hasilKoneksi {
-  margin-top: 18px;
-  font-size: 14px;
-  color: var(--green);
-  overflow-wrap: anywhere;
-}
-
-
-
 .transaksi-box {
   background: var(--bg);
   display: flex;
   justify-content: space-between;
   position: relative;
   width: 100%;
-  height: auto;
+  max-height: 50dvh;
+  overflow: hidden;
 }
 
 .transaksi-box > div {
   width: 100%;
   position: relative;
-  padding: 10px;
+  padding: 10px 10px 2px;
   height: 100%;
-  min-height: 48dvh;
 }
 
 .transaksi-box > div:nth-child(1) ul {
   list-style: none;
   border: 10px solid #fff;
   box-shadow: 0 0 0 1px #cbd5e1;
-  height: 265px;
+  height: 283px;
   position: relative;
   overflow-y: auto;
   border-radius: 8px;
@@ -223,7 +215,7 @@ button:disabled {
   border-radius: 8px;
   font-size: 15px;
   outline: none;
-  margin-bottom: 12px;
+  margin-bottom: 22px;
 }
 
 /** baris baru **/
