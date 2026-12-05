@@ -581,7 +581,6 @@ button:disabled {
   background: var(--bg);
 }
 
-
 .modal-alert {
   position: fixed;
   inset: 0;
@@ -600,6 +599,7 @@ button:disabled {
 .alert-box {
   width: 100%;
   max-width: 320px;
+  margin-top: -30dvh;
   background: #fff;
   color: #333;
   border-radius: 16px;
