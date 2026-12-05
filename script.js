@@ -416,205 +416,6 @@ if (!navigator.bluetooth) {
 }
 
 // ===================================
-// MENCARI PRINTER YANG PERNAH DIIZINKAN
-// ===================================
-
-/*** kode baru **/
-async function cariPrinterTersimpan() {
-  
-  tampilkanDebug("Memeriksa Bluetooth...");
-  
-  if (!navigator.bluetooth) {
-    tampilkanDebug("Web Bluetooth tidak tersedia");
-    return null;
-  }
-  
-  try {
-    
-    const daftarPerangkat =
-      await navigator.bluetooth.getDevices();
-    
-    tampilkanDebug(
-      "Jumlah perangkat: " + daftarPerangkat.length
-    );
-    
-    daftarPerangkat.forEach(device => {
-      tampilkanDebug("Nama: " + device.name);
-    });
-    
-    const printer = daftarPerangkat.find(device =>
-      device.name &&
-      device.name.startsWith("RPP02N")
-    );
-    
-    tampilkanDebug(
-      printer ?
-      "PRINTER DITEMUKAN!" :
-      "PRINTER TIDAK DITEMUKAN!"
-    );
-    
-    return printer || null;
-    
-  } catch (error) {
-    
-    tampilkanDebug("ERROR: " + error.message);
-    return null;
-    
-  }
-}
-/*** kode lama
-async function cariPrinterTersimpan() {
-  
-  if (!navigator.bluetooth) {
-    return null;
-  }
-  
-  try {
-    
-    const daftarPerangkat =
-      await navigator.bluetooth.getDevices();
-      
-/// bagian debug printer
-tampilkanDebug("Jumlah perangkat: " + daftarPerangkat.length);
-
-daftarPerangkat.forEach(device => {
-  tampilkanDebug("Nama: " + device.name);
-});
-/// batas debug printer
-    
-    const printer = daftarPerangkat.find(device =>
-      device.name &&
-      device.name.startsWith("RPP02N")
-    );
-    
-/// bagian debug printer
-tampilkanDebug(
-  printer ? "PRINTER DITEMUKAN!" : "PRINTER TIDAK DITEMUKAN!"
-);
-/// batas debug printer
-    
-    return printer || null;
-    
-  } catch (error) {
-    
-    console.error(
-      "Gagal mencari printer tersimpan:",
-      error
-    );
-    
-    return null;
-    
-  }
-  
-}
-*/
-
-// ===================================
-// KONEKSI OTOMATIS PRINTER
-// ===================================
-
-async function koneksiOtomatis() {
-  
-  try {
-    
-    const printer = await cariPrinterTersimpan();
-    
-    // Jika printer belum pernah diizinkan
-    if (!printer) {
-      return false;
-    }
-    
-    statusPrinter.textContent =
-      "Menghubungkan ke printer...";
-    
-    perangkatPrinter = printer;
-    
-    // Menghubungkan printer
-    serverPrinter = await perangkatPrinter.gatt.connect();
-    
-    // Mengambil layanan BLE
-    const layanan =
-      await serverPrinter.getPrimaryServices();
-    
-    karakteristikCetak = null;
-    
-    // Mencari karakteristik untuk mencetak
-    for (const service of layanan) {
-      
-      const karakteristik =
-        await service.getCharacteristics();
-      
-      for (const char of karakteristik) {
-        
-        if (
-          char.uuid.includes("00002af1") &&
-          (
-            char.properties.write ||
-            char.properties.writeWithoutResponse
-          )
-        ) {
-          
-          karakteristikCetak = char;
-          
-        }
-        
-      }
-      
-    }
-    
-    // Jika jalur cetak tidak ditemukan
-    if (!karakteristikCetak) {
-      throw new Error("Karakteristik cetak tidak ditemukan");
-    }
-    
-    // Memperbarui tampilan
-    statusPrinter.textContent =
-      "Printer terhubung!";
-    
-    bagianKoneksi.hidden = true;
-    bagianTransaksi.hidden = false;
-    bagianTombol.hidden = false;
-    bagianUangTunai.hidden = false;
-    
-    btnHubungkan.disabled = true;
-    btnPutus.disabled = false;
-    //btnTesCetak.disabled = false;
-    
-    // Memantau koneksi terputus
-    perangkatPrinter.addEventListener(
-      "gattserverdisconnected",
-      aturStatusTerputus
-    );
-    
-    return true;
-    
-  } catch (error) {
-    
-    console.error(
-      "Koneksi otomatis gagal:",
-      error
-    );
-    
-    perangkatPrinter = null;
-    serverPrinter = null;
-    karakteristikCetak = null;
-    
-    bagianKoneksi.hidden = false;
-    bagianTransaksi.hidden = true;
-    bagianTombol.hidden = true;
-    bagianUangTunai.hidden = true;
-    
-    statusPrinter.textContent =
-      "Printer belum terhubung";
-    
-    return false;
-    
-  }
-  
-}
-
-
-// ===================================
 // FUNGSI MENGATUR STATUS KONEKSI
 // ===================================
 
@@ -1412,30 +1213,6 @@ modalPengaturan.addEventListener("click", (event) => {
   
 });
 
-// ===================================
-// PEMERIKSAAN SAAT APLIKASI DIBUKA
-// ===================================
-
-document.addEventListener("DOMContentLoaded", async () => {
-  
-  // Awalnya tampilkan bagian koneksi
-  /*
-  bagianKoneksi.hidden = true;
-  bagianTransaksi.hidden = false;
-  bagianTombol.hidden = false;
-  bagianUangTunai.hidden = false;
-  /**/
-  bagianKoneksi.hidden = false;
-  bagianTransaksi.hidden = true;
-  bagianTombol.hidden = true;
-  bagianUangTunai.hidden = true;
-  
-  // Coba hubungkan printer yang pernah diizinkan
-  await koneksiOtomatis();
-  
-});
-
-
 let elemenFokusSebelumnya = null;
 
 function tampilkanAlert(pesan, judul = "Informasi") {
@@ -1458,9 +1235,6 @@ function tutupAlert() {
 }
 
 btnAlertOK.addEventListener("click", tutupAlert);
-
-
-
 
 function tampilkanKonfirmasi(pesan, judul = "Konfirmasi") {
   return new Promise((resolve) => {
@@ -1487,9 +1261,6 @@ function tampilkanKonfirmasi(pesan, judul = "Konfirmasi") {
     };
   });
 }
-
-
-
 
 btnBagiAplikasi.addEventListener("click", () => {
   bagikanAplikasi();
@@ -1532,12 +1303,22 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+// ===================================
+// PEMERIKSAAN SAAT APLIKASI DIBUKA
+// ===================================
 
-
-
-function tampilkanDebug(pesan) {
-  const debug = document.getElementById("debugPrinter");
+document.addEventListener("DOMContentLoaded", async () => {
   
-  debug.style.display = "block";
-  debug.textContent += pesan + "\n";
-}
+  // Awalnya tampilkan bagian koneksi
+  /*
+  bagianKoneksi.hidden = true;
+  bagianTransaksi.hidden = false;
+  bagianTombol.hidden = false;
+  bagianUangTunai.hidden = false;
+  /**/
+  bagianKoneksi.hidden = false;
+  bagianTransaksi.hidden = true;
+  bagianTombol.hidden = true;
+  bagianUangTunai.hidden = true;
+  
+});
