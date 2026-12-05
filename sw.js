@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "kasir-cetak-v1.0.12";
+const CACHE_NAME = "kasir-cetak-v1.0.15";
 
 const FILES_TO_CACHE = [
   "./",
@@ -45,26 +45,43 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
-// Mengambil file dari cache ketika tersedia
+// Mengambil file terbaru dari jaringan, cache sebagai cadangan
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
-
+  
   const url = new URL(event.request.url);
-
-  // Hanya menangani file dari website aplikasi ini
+  
   if (url.origin !== self.location.origin) return;
-
+  
   event.respondWith(
-    caches.match(event.request).then(cachedResponse => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(event.request).catch(() => {
+    (async () => {
+      try {
+        const response = await fetch(
+          new Request(event.request, {
+            cache: "no-store"
+          })
+        );
+        
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(event.request, response.clone());
+        }
+        
+        return response;
+        
+      } catch (error) {
+        const cachedResponse = await caches.match(event.request);
+        
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+        
         if (event.request.mode === "navigate") {
           return caches.match("./index.html");
         }
-      });
-    })
+        
+        throw error;
+      }
+    })()
   );
 });
