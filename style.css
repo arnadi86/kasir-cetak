@@ -98,7 +98,7 @@ header #btnMenu {
 main {
   padding: 0;
   background: var(--bg);
-  min-height: calc(100dvh - 30px);
+  min-height: calc(100dvh - 40px);
   max-height: 100dvh;
 }
 
