@@ -21,6 +21,7 @@ const inputNamaData = document.getElementById("inputNamaData")
 
 const btnMenu = document.getElementById("btnMenu");
 const btnBagiAplikasi = document.getElementById("btnBagiAplikasi");
+const btnHitungBarang = document.getElementById("btnHitungBarang");
 const btnPengaturan = document.getElementById("btnPengaturan");
 const modalPengaturan = document.getElementById("modalPengaturan");
 const btnTutupPengaturan = document.getElementById("btnTutupPengaturan");
@@ -284,7 +285,7 @@ function tambahDataBarang() {
     indexEditBarang = null;
     btnSimpanDataBarang.textContent = "Simpan";
     
-    tampilkanAlert("Data barang berhasil diperbarui!");
+    tampilkanAlert("Data barang berhasil diperbarui!", "Informasi", "Oke, siap");
   } else {
     dataBarang.unshift(barang);
     tampilkanAlert("Barang berhasil disimpan!");
@@ -1214,11 +1215,12 @@ modalPengaturan.addEventListener("click", (event) => {
 
 let elemenFokusSebelumnya = null;
 
-function tampilkanAlert(pesan, judul = "Informasi") {
+function tampilkanAlert(pesan, judul = "Informasi", tombol = "Mengerti") {
   elemenFokusSebelumnya = document.activeElement;
   
   alertJudul.textContent = judul;
   alertPesan.textContent = pesan;
+  btnAlertOK.textContent = tombol;
   
   modalAlert.classList.add("aktif");
   btnAlertBatal.hidden = true;
@@ -1261,6 +1263,12 @@ function tampilkanKonfirmasi(pesan, judul = "Konfirmasi") {
   });
 }
 
+btnHitungBarang.addEventListener("click", () => {
+  const url = "https://arnadi86.github.io/hitung-barang/";
+  window.open(url, "_blank");
+  openMenu();
+});
+
 btnBagiAplikasi.addEventListener("click", () => {
   bagikanAplikasi();
   openMenu();
@@ -1287,7 +1295,7 @@ async function bagikanAplikasi() {
     }
   } else {
     await navigator.clipboard.writeText(pesan);
-    tampilkanAlert("Link aplikasi KasirCetak berhasil disalin dan siap dibagikan!", "Berhasil Disalin");
+    tampilkanAlert("Link aplikasi KasirCetak berhasil disalin dan siap dibagikan!");
   }
 }
 
@@ -1309,15 +1317,15 @@ if ("serviceWorker" in navigator) {
 document.addEventListener("DOMContentLoaded", async () => {
   
   // Awalnya tampilkan bagian koneksi
-  
+  /*
   bagianKoneksi.hidden = true;
   bagianTransaksi.hidden = false;
   bagianTombol.hidden = false;
   bagianUangTunai.hidden = false;
-  /*
+  /**/
   bagianKoneksi.hidden = false;
   bagianTransaksi.hidden = true;
   bagianTombol.hidden = true;
-  bagianUangTunai.hidden = true;*/
+  bagianUangTunai.hidden = true;
   
 });
