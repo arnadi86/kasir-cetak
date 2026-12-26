@@ -1,4 +1,4 @@
-const CACHE_NAME = "kasir-cetak-v1.0.26";
+const CACHE_NAME = "kasir-cetak-v1.0.37";
 
 const FILES_TO_CACHE = [
   "./",
@@ -26,7 +26,7 @@ self.addEventListener("install", event => {
     })
   );
 
-  self.skipWaiting();
+  //self.skipWaiting();
 });
 
 // Mengaktifkan Service Worker dan membersihkan cache versi lama
@@ -83,4 +83,26 @@ self.addEventListener("fetch", event => {
       }
     })()
   );
+});
+
+// ===================================
+// PERINTAH AKTIVASI PEMBARUAN
+// ===================================
+
+self.addEventListener("message", event => {
+  
+  // Perintah aktivasi pembaruan
+  if (event.data === "AKTIFKAN_PEMBARUAN") {
+    
+    self.skipWaiting();
+    
+  }
+  
+  // Permintaan informasi versi aktif
+  if (event.data === "AMBIL_VERSI") {
+    
+    event.ports[0]?.postMessage(CACHE_NAME);
+    
+  }
+  
 });

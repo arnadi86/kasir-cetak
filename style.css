@@ -5,7 +5,7 @@
 }
 
 :root {
-  --blue: #0d6efd;
+  --blue: #4688c9;
   --white: #ffffff;
   --black: #263238;
   --gray: #64748b;
@@ -35,6 +35,9 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
 }
 
 header h2 {
@@ -70,6 +73,7 @@ header #btnMenu {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
   z-index: 1000;
   overflow: hidden;
+  padding: 10px 0;
 }
 
 .menu-dropdown.aktif {
@@ -84,6 +88,8 @@ header #btnMenu {
   color: var(--black);
   text-align: left;
   cursor: pointer;
+  white-space: nowrap;
+  margin: 0;
 }
 
 .menu-dropdown button i {
@@ -400,10 +406,16 @@ button:disabled {
 .modal-konten {
   width: 100%;
   max-width: 400px;
+  max-height: calc(100dvh - 30px);
   background: var(--white);
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   animation: munculModal 0.2s ease;
+}
+
+.modal-konten ul {
+  padding-left: 20px;
 }
 
 .modal-header {
@@ -570,7 +582,8 @@ button:disabled {
 }
 
 #hasilAutocomplete li strong {
-  font-size: 12px;
+  font-size: 15px;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
 
 #hasilAutocomplete li:last-child {
@@ -640,8 +653,17 @@ button:disabled {
 .alert-tombol {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 10px;
+}
+
+.alert-tombol button {
+  max-width: 70%;
+}
+
+.alert-tombol #btnAlertBatal {
+  background: #ededed;
+  color: black;
 }
 
 @keyframes alertMuncul {
@@ -653,4 +675,290 @@ button:disabled {
     opacity: 1;
     transform: scale(1);
   }
+}
+
+/* ===================================
+   PENGATURAN PRINTER
+=================================== */
+
+#modalPengaturanPrinter .modal-body label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #263746;
+}
+
+#modalPengaturanPrinter .modal-body select {
+  width: 100%;
+  height: 48px;
+  padding: 0 42px 0 14px;
+  margin-bottom: 22px;
+  
+  font-size: 15px;
+  font-family: inherit;
+  color: #263746;
+  
+  background-color: #f4f7fa;
+  border: 1px solid #dce4eb;
+  border-radius: 10px;
+  
+  appearance: none;
+  -webkit-appearance: none;
+  
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231688c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+#modalPengaturanPrinter .modal-body select:focus {
+  outline: none;
+  border-color: #1688c9;
+  box-shadow: 0 0 0 3px rgba(22, 136, 201, 0.12);
+}
+
+/* ===================================
+   TENTANG APLIKASI
+=================================== */
+
+.tentang-aplikasi {
+  text-align: center;
+  padding: 15px 5px 25px;
+}
+
+.tentang-logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.tentang-aplikasi h2 {
+  font-size: 23px;
+  color: #1688c9;
+  margin-bottom: 6px;
+}
+
+.tentang-tagline {
+  font-size: 14px;
+  font-weight: 600;
+  color: #263746;
+  margin-bottom: 12px;
+}
+
+.tentang-deskripsi {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #8493a0;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.tentang-informasi {
+  background: #f4f7fa;
+  border: 1px solid #e8edf1;
+  border-radius: 12px;
+  padding: 5px 14px;
+}
+
+.tentang-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #e8edf1;
+}
+
+.tentang-baris:last-child {
+  border-bottom: none;
+}
+
+.tentang-baris span {
+  color: #8493a0;
+}
+
+.tentang-baris strong {
+  color: #263746;
+  text-align: right;
+}
+
+.tentang-hakcipta {
+  text-align: center;
+  font-size: 11px;
+  color: #8493a0;
+  margin-top: 22px;
+}
+
+
+/* ===================================
+   PANDUAN SINGKAT
+=================================== */
+
+.panduan-singkat {
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.panduan-singkat h3 {
+  font-size: 17px;
+  color: #263746;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panduan-singkat h3 i {
+  color: #1688c9;
+}
+
+.panduan-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.panduan-item:last-child {
+  margin-bottom: 0;
+}
+
+.panduan-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 12px;
+  background: #eaf5fc;
+  color: #1688c9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.panduan-teks {
+  flex: 1;
+}
+
+.panduan-teks strong {
+  display: block;
+  font-size: 14px;
+  color: #263746;
+  margin-bottom: 5px;
+}
+
+.panduan-teks p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8493a0;
+  margin: 0;
+}
+
+
+
+/* ===================================
+   TOMBOL PANDUAN SELENGKAPNYA
+=================================== */
+
+.btn-panduan-lengkap {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px 16px;
+  border: 1px solid #1688c9;
+  border-radius: 12px;
+  background: #fff;
+  color: #1688c9;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+/* ===================================
+   ISI MODAL PANDUAN
+=================================== */
+
+.isi-panduan {
+  padding-bottom: 10px;
+}
+
+.panduan-pembuka {
+  background: #eaf5fc;
+  border-radius: 12px;
+  padding: 17px;
+  margin-bottom: 22px;
+}
+
+.panduan-pembuka h2 {
+  font-size: 17px;
+  color: #1688c9;
+  margin-bottom: 8px;
+}
+
+.panduan-pembuka p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #8493a0;
+  margin: 0;
+}
+
+.panduan-bagian {
+  margin-bottom: 24px;
+}
+
+.panduan-bagian h4 {
+  font-size: 15px;
+  color: #263746;
+  margin-bottom: 10px;
+}
+
+.panduan-bagian p,
+.panduan-bagian li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #687987;
+}
+
+.panduan-bagian ol {
+  padding-left: 21px;
+  margin: 0;
+}
+
+.panduan-bagian li {
+  padding-left: 3px;
+  margin-bottom: 5px;
+}
+
+.panduan-penutup {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #eaf5fc;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 10px;
+}
+
+.panduan-penutup i {
+  color: #1688c9;
+  font-size: 19px;
+  margin-top: 2px;
+}
+
+.panduan-penutup p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #263746;
+  margin: 0;
 }

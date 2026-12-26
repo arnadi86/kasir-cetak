@@ -46,9 +46,24 @@
           Pengaturan Toko
         </button>
         
+        <button type="button" id="btnPengaturanPrinter">
+          <i class="fa-solid fa-print"></i>
+          Pengaturan Printer
+        </button>
+        
         <button type="button" id="btnBagiAplikasi">
           <i class="fa-solid fa-share"></i>
           Bagikan Aplikasi
+        </button>
+        
+        <button type="button" id="btnMenuPanduan">
+          <i class="fa-solid fa-book-open"></i>
+          Panduan Pengguna
+        </button>
+        
+        <button type="button" id="btnTentang">
+          <i class="fa-solid fa-circle-info"></i>
+          Tentang Aplikasi
         </button>
       </div>
       
@@ -78,6 +93,61 @@
       </button>
       
     </section>
+    
+    <!-- PANDUAN SINGKAT -->
+    <section class="panduan-singkat">
+    
+      <h3>
+        <i class="fa-solid fa-book-open"></i>
+        Panduan Singkat
+      </h3>
+    
+      <div class="panduan-item">
+        <div class="panduan-icon">
+          <i class="fa-brands fa-bluetooth-b"></i>
+        </div>
+        <div class="panduan-teks">
+          <strong>1. Hubungkan Printer</strong>
+          <p>Nyalakan printer Bluetooth, lalu tekan Cari Printer Bluetooth untuk menghubungkannya.</p>
+        </div>
+      </div>
+    
+      <div class="panduan-item">
+        <div class="panduan-icon">
+          <i class="fa-solid fa-box"></i>
+        </div>
+        <div class="panduan-teks">
+          <strong>2. Tambahkan Barang</strong>
+          <p>Masukkan nama barang, ukuran, dan harga, kemudian tambahkan ke daftar transaksi.</p>
+        </div>
+      </div>
+    
+      <div class="panduan-item">
+        <div class="panduan-icon">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <div class="panduan-teks">
+          <strong>3. Masukkan Pembayaran</strong>
+          <p>Periksa total belanja, masukkan uang tunai, lalu periksa uang kembaliannya.</p>
+        </div>
+      </div>
+    
+      <div class="panduan-item">
+        <div class="panduan-icon">
+          <i class="fa-solid fa-print"></i>
+        </div>
+        <div class="panduan-teks">
+          <strong>4. Cetak Struk</strong>
+          <p>Tekan tombol Cetak Struk untuk mencetak transaksi melalui printer.</p>
+        </div>
+      </div>
+      
+      <button type="button" id="btnBukaPanduan" class="btn-panduan-lengkap">
+        Baca Panduan Selengkapnya
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    
+    </section>
   
     <!-- BAGIAN TRANSAKSI -->
     <section id="bagianTransaksi" class="transaksi-box" hidden>
@@ -98,20 +168,34 @@
           
         <label>Nama barang</label>
         <div class="autocomplete-container">
-          <input type="text" id="namaBarang"
+          <input
+            type="text"
+            id="namaBarang"
             placeholder="Nama barang"
-            autocomplete="off">
+            autocomplete="off"
+            >
         
           <ul id="hasilAutocomplete"></ul>
         </div>
         
         <label>Harga satuan</label>
-        <input type="text" inputmode="numeric" id="hargaBarang"
-            placeholder="Contoh: 15.000">
+        <input
+          type="text"
+          inputmode="numeric"
+          id="hargaBarang"
+          placeholder="Contoh: 15.000"
+          autocomplete="off"
+          >
             
         <label>Jumlah</label>
-        <input type="text" inputmode="numeric" id="jumlahBarang"
-            placeholder="Jumlah barang" value="1">
+        <input
+          type="text"
+          inputmode="numeric"
+          id="jumlahBarang"
+          placeholder="Jumlah barang"
+          value="1"
+          autocomplete="off"
+          >
       
         <button id="btnTambahBarang">
           <i class="fa-solid fa-plus"></i>
@@ -125,8 +209,8 @@
     <section id="bagianTombol" class="button-box">
       
       <button id="btnKosongkan">
-        <i class="fa-solid fa-trash"></i>
-        Transaksi
+        <i class="fa-solid fa-redo"></i>
+        Transaksi Baru
       </button>
       
       <button id="btnCetakStruk">
@@ -145,7 +229,13 @@
           <button id="pilihUangPas" type="button">Uang Pas</button>
           Masukkan uang tunai
         </label>
-        <input type="text" inputmode="numeric" id="uangTunai" placeholder="Masukkan jumlah uang">
+        <input
+          type="text"
+          inputmode="numeric"
+          id="uangTunai"
+          placeholder="Masukkan jumlah uang"
+          autocomplete="off"
+          >
       
         <div class="ukem">
           <strong id="uangKembalian">Kembalian Rp0</strong>
@@ -177,28 +267,32 @@
             type="text"
             id="namaToko"
             placeholder="Contoh: Arnadi Mart"
-          >
+            autocomplete="off"
+            >
           
           <label>Nama admin</label>
           <input
             type="text"
             id="namaAdmin"
             placeholder="Nama admin"
-          >
+            autocomplete="off"
+            >
     
           <label>Alamat toko</label>
           <input
             type="text"
             id="alamatToko"
             placeholder="Alamat toko"
-          >
+            autocomplete="off"
+            >
           
           <label>Nomor telepon</label>
           <input
             type="text"
             id="teleponToko"
             placeholder="Nomor telepon"
-          >
+            autocomplete="off"
+            >
     
         </div>
     
@@ -212,8 +306,52 @@
     
     </div>
     
+    <!-- MODAL PENGATURAN PRINTER -->
+    <div id="modalPengaturanPrinter" class="modal-pengaturan">
+    
+      <div class="modal-konten">
+    
+        <div class="modal-header">
+          <h3>Pengaturan Printer</h3>
+    
+          <button
+            type="button"
+            id="btnTutupPengaturanPrinter"
+            class="close"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+    
+        <div class="modal-body">
+    
+          <label>Ukuran kertas</label>
+          <select id="ukuranKertas">
+            <option value="80">80 mm</option>
+            <option value="58">58 mm</option>
+          </select>
+    
+          <label>Jenis font</label>
+          <select id="jenisFont">
+            <option value="0">Font A</option>
+            <option value="1">Font B</option>
+          </select>
+    
+        </div>
+    
+        <div class="modal-footer">
+          <button type="button" id="btnSimpanPengaturanPrinter">
+            Simpan Pengaturan
+          </button>
+        </div>
+    
+      </div>
+    
+    </div>
+        
   </main>
 
+  <!-- MODAL DATA BARANG -->
   <div id="modalDataBarang" class="modal-pengaturan">
     <div class="modal-konten">
   
@@ -231,7 +369,8 @@
           type="text"
           id="inputNamaData"
           placeholder="Contoh: Beras Jambu Citra"
-        >
+          autocomplete="off"
+          >
         <div class="col">
           <label>Ukuran</label>
           <label>Harga jual</label>
@@ -242,13 +381,15 @@
             type="text"
             id="inputUkuranData"
             placeholder="Contoh: 20kg"
-          >
+            autocomplete="off"
+            >
           <input
             type="text"
             inputmode="numeric"
             id="inputHargaData"
             placeholder="Contoh: 25000"
-          >
+            autocomplete="off"
+            >
           <button type="button" id="btnSimpanDataBarang">
             Simpan
           </button>
@@ -256,7 +397,12 @@
   
         <div class="judul-data-barang">
           <h4>Daftar Barang</h4>
-          <input type="search" id="cariDataBarang" placeholder="Cari barang">
+          <input
+          type="search"
+          id="cariDataBarang"
+          placeholder="Cari barang"
+          autocomplete="off"
+          >
         </div>
   
         <ul id="daftarDataBarang"></ul>
@@ -264,7 +410,229 @@
       </div>
     </div>
   </div>
+  
+  <!-- MODAL TENTANG APLIKASI -->
+  <div id="modalTentang" class="modal-pengaturan">
+  
+    <div class="modal-konten">
+  
+      <div class="modal-header">
+        <h3>Tentang Aplikasi</h3>
+  
+        <button type="button" id="btnTutupTentang" class="close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+  
+      <div class="modal-body">
+  
+        <div class="tentang-aplikasi">
+  
+          <img
+            src="./icons/icon-192.png"
+            alt="Logo KasirCetak"
+            class="tentang-logo"
+          >
+  
+          <h2>KasirCetak</h2>
+  
+          <p class="tentang-tagline">
+            Kasir sederhana, struk langsung tercetak.
+          </p>
+  
+          <p class="tentang-deskripsi">
+            Aplikasi kasir untuk mencatat transaksi,
+            menghitung pembayaran, dan mencetak struk
+            menggunakan printer Bluetooth Thermal 80mm &amp; 50mm.
+          </p>
+  
+        </div>
+  
+        <div class="tentang-informasi">
+  
+          <div class="tentang-baris">
+            <span>Nama Aplikasi</span>
+            <strong>KasirCetak</strong>
+          </div>
+  
+          <div class="tentang-baris">
+            <span>Versi</span>
+            <strong id="versiAplikasi">Memuat...</strong>
+          </div>
+  
+          <div class="tentang-baris">
+            <span>Platform</span>
+            <strong>Progressive Web App</strong>
+          </div>
+  
+        </div>
+  
+        <p class="tentang-hakcipta">
+          © 2026 KasirCetak. All rights reserved.
+        </p>
+  
+      </div>
+  
+    </div>
+  
+  </div>
+  
+  <!-- MODAL PANDUAN PENGGUNA -->
+  <div id="modalPanduan" class="modal-pengaturan">
+  
+    <div class="modal-konten">
+  
+      <div class="modal-header">
+        <h3>
+          <i class="fa-solid fa-book-open"></i>
+          Panduan Pengguna
+        </h3>
+  
+        <button type="button" id="btnTutupPanduan" class="close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+  
+      <div class="modal-body">
+  
+        <div class="isi-panduan">
+  
+          <div class="panduan-pembuka">
+            <h2>Selamat Datang di KasirCetak!</h2>
+            <p>
+              Ikuti panduan berikut untuk menggunakan aplikasi
+              dan mencetak struk transaksi dengan mudah.
+            </p>
+          </div>
+  
+          <div class="panduan-bagian">
+            <h4>1. Menghubungkan Printer</h4>
+            <ol>
+              <li>Nyalakan printer Bluetooth.</li>
+              <li>Aktifkan Bluetooth pada perangkat Android.</li>
+              <li>Tekan tombol Cari Printer Bluetooth.</li>
+              <li>Pilih printer yang ingin digunakan.</li>
+              <li>Tunggu sampai status printer terhubung.</li>
+            </ol>
+          </div>
+  
+          <div class="panduan-bagian">
+            <h4>2. Menambahkan Barang</h4>
+            <ol>
+              <li>Masukkan nama barang.</li>
+              <li>Masukkan ukuran barang jika diperlukan.</li>
+              <li>Masukkan harga barang.</li>
+              <li>Tambahkan barang ke daftar transaksi.</li>
+              <li>Ulangi untuk menambahkan barang lainnya.</li>
+            </ol>
+          </div>
+  
+          <div class="panduan-bagian">
+            <h4>3. Mengatur Pembayaran</h4>
+            <ol>
+              <li>Periksa daftar barang yang dibeli.</li>
+              <li>Pastikan total belanja sudah benar.</li>
+              <li>Masukkan jumlah uang yang diterima.</li>
+              <li>Periksa jumlah uang kembalian.</li>
+            </ol>
+          </div>
+  
+          <div class="panduan-bagian">
+            <h4>4. Mencetak Struk</h4>
+            <ol>
+              <li>Pastikan printer sudah terhubung.</li>
+              <li>Periksa kembali rincian transaksi.</li>
+              <li>Tekan tombol Cetak Struk.</li>
+              <li>Tunggu sampai proses pencetakan selesai.</li>
+            </ol>
+          </div>
+  
+          <div class="panduan-bagian">
+            <h4>5. Mengelola Data Barang</h4>
+            <p>
+              Gunakan menu Data Barang untuk menyimpan dan
+              mengelola daftar barang agar lebih mudah digunakan
+              kembali pada transaksi berikutnya.
+            </p>
+          </div>
+          
 
+          <div class="panduan-bagian">
+            <h4>6. Pengaturan Ukuran Kertas dan Font</h4>
+          
+            <p>
+              KasirCetak mendukung printer thermal dengan dua
+              ukuran kertas, yaitu 58 mm dan 80 mm.
+              Pilih ukuran sesuai kertas yang digunakan pada printer.
+            </p>
+          
+            <p><strong>Ukuran 58 mm</strong></p>
+            <ul>
+              <li>Font A: lebar cetak 32 karakter.</li>
+              <li>Font B: lebar cetak 45 karakter.</li>
+            </ul>
+          
+            <p><strong>Ukuran 80 mm</strong></p>
+            <ul>
+              <li>Font A: lebar cetak 42 karakter.</li>
+              <li>Font B: lebar cetak 55 karakter.</li>
+            </ul>
+          
+            <p>
+              <strong>Perbedaan Font A dan Font B:</strong>
+              Font A memiliki ukuran tulisan lebih besar,
+              sedangkan Font B lebih kecil sehingga lebih banyak
+              karakter dapat dimuat dalam satu baris.
+            </p>
+          </div>
+          
+          <div class="panduan-bagian">
+            <h4>7. Cara Menerapkan Pengaturan Printer</h4>
+          
+            <ol>
+              <li>Buka menu Pengaturan Printer.</li>
+              <li>Pilih ukuran kertas sesuai printer, 58 mm atau 80 mm.</li>
+              <li>Pilih jenis font A atau Font B.</li>
+              <li>Simpan pengaturan yang dipilih.</li>
+              <li>Cetak struk percobaan untuk memastikan hasilnya sesuai.</li>
+            </ol>
+          
+            <p>
+              <strong>Catatan:</strong>
+              Pengaturan ukuran kertas dan font harus sesuai dengan
+              kertas yang digunakan. Jika hasil cetak terlalu rapat
+              atau terpotong, periksa kembali pilihan ukuran kertas
+              dan font.
+            </p>
+          </div>
+
+          <div class="panduan-bagian">
+            <h4>8. Pengaturan Aplikasi</h4>
+            <p>
+              Atur informasi toko dan pengaturan printer melalui
+              menu Pengaturan agar informasi pada struk sesuai
+              dengan kebutuhan.
+            </p>
+          </div>
+  
+          <div class="panduan-penutup">
+            <i class="fa-solid fa-circle-check"></i>
+            <p>
+              Selamat menggunakan KasirCetak.
+              Semoga membantu kegiatan transaksi menjadi
+              lebih mudah dan praktis.
+            </p>
+          </div>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </div>
+
+  <!-- MODAL ALERT CUSTOM -->
   <div id="modalAlert" class="modal-alert">
     <div class="alert-box">
       <div id="alertIkon" class="alert-ikon">

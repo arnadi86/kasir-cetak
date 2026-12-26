@@ -25,6 +25,24 @@ const btnHitungBarang = document.getElementById("btnHitungBarang");
 const btnPengaturan = document.getElementById("btnPengaturan");
 const modalPengaturan = document.getElementById("modalPengaturan");
 const btnTutupPengaturan = document.getElementById("btnTutupPengaturan");
+
+const btnPengaturanPrinter = document.getElementById("btnPengaturanPrinter");
+const modalPengaturanPrinter = document.getElementById("modalPengaturanPrinter");
+const btnTutupPengaturanPrinter = document.getElementById("btnTutupPengaturanPrinter");
+const ukuranKertas = document.getElementById("ukuranKertas");
+const jenisFont = document.getElementById("jenisFont");
+const btnSimpanPengaturanPrinter = document.getElementById("btnSimpanPengaturanPrinter");
+
+const btnTentang = document.getElementById("btnTentang");
+const modalTentang = document.getElementById("modalTentang");
+const btnTutupTentang = document.getElementById("btnTutupTentang");
+const versiAplikasi = document.getElementById("versiAplikasi");
+
+const btnBukaPanduan = document.getElementById("btnBukaPanduan");
+const btnMenuPanduan = document.getElementById("btnMenuPanduan");
+const modalPanduan = document.getElementById("modalPanduan");
+const btnTutupPanduan = document.getElementById("btnTutupPanduan");
+
 const namaToko = document.getElementById("namaToko");
 const namaAdmin = document.getElementById("namaAdmin");
 const alamatToko = document.getElementById("alamatToko");
@@ -718,6 +736,16 @@ btnCetakStruk.addEventListener("click", async () => {
       0x1B, 0x61, 0x00
     ]));
     
+    // Pilih jenis font sesuai pengaturan
+    const pengaturanPrinter = JSON.parse(
+      localStorage.getItem("pengaturanPrinter") || "{}"
+    );
+    
+    await kirimDataPrinter(new Uint8Array([
+      0x1B,
+      0x4D,
+      Number(pengaturanPrinter.jenisFont || 0)
+    ]));
     
     // Kirim isi struk
     const teks = buatIsiStruk();
@@ -729,17 +757,6 @@ btnCetakStruk.addEventListener("click", async () => {
     await kirimDataPrinter(new Uint8Array([
       0x1B, 0x64, 0x03
     ]));
-    
-    // Kosongkan transaksi setelah cetak berhasil
-    dataTransaksi = [];
-    
-    nomorTransaksiAktif = null;
-    
-    uangTunai.value = "";
-    
-    sertakanCatatan.checked = false;
-    
-    tampilkanDaftarBarang();
     
     tampilkanAlert("Struk berhasil dicetak!");
     
@@ -760,7 +777,7 @@ btnCetakStruk.addEventListener("click", async () => {
 
 btnKosongkan.addEventListener("click", async () => {
   
-  const yakin = await tampilkanKonfirmasi("Yakin ingin mengosongkan semua barang dalam transaksi ini?");
+  const yakin = await tampilkanKonfirmasi("Buat transaksi baru dan kosongkan transaksi saat ini.", "Transaksi Baru");
   
   if (!yakin) return;
   
@@ -768,16 +785,17 @@ btnKosongkan.addEventListener("click", async () => {
   
   // Kosongkan daftar barang
   dataTransaksi = [];
+  nomorTransaksiAktif = null;
   
   // Kosongkan uang tunai
   uangTunai.value = "";
-  
   namaBarang.value = "";
   hargaBarang.value = "";
-  jumlahBarang.value = "";
   
   // Perbarui tampilan
   tampilkanDaftarBarang();
+  
+  namaBarang.focus();
   
 });
 
@@ -852,7 +870,7 @@ function uangPas() {
 }
 
 function buatIsiStruk() {
-  const lebar = 40;
+  const lebar = ambilLebarStruk();
   let isi = "";
 
   // Ambil pengaturan toko dari LocalStorage
@@ -973,8 +991,10 @@ function buatIsiStruk() {
   isi += barisKanan("KEMBALI", formatRupiah(kembalian));
   isi += garis + "\n";
   
+  isi += tengah("(Siap antar minimal 10kg)") + "\n";
+  
   if (sertakanCatatan.checked) {
-    isi += "\n";
+    isi += garis + "\n";
     isi += tengah("Barang yang sudah dibeli");
     isi += tengah("boleh ditukar sesuai kesepakatan.") + "\n";
   }
@@ -982,9 +1002,26 @@ function buatIsiStruk() {
   isi += tengah("Terima kasih") + "\n";
 
   // Geser isi struk ke tengah kertas
+  // Atur margin kiri berdasarkan ukuran kertas dan font
+  const pengaturanPrinter = JSON.parse(
+    localStorage.getItem("pengaturanPrinter") || "{}"
+  );
+  
+  const ukuran = pengaturanPrinter.ukuranKertas || "80";
+  const font = pengaturanPrinter.jenisFont || "0";
+  
+  let spasiKiri = 0;
+  
+  if (ukuran === "80" && font === "0") spasiKiri = 4;
+  if (ukuran === "80" && font === "1") spasiKiri = 7;
+  
+  if (ukuran === "58" && font === "0") spasiKiri = 1;
+  if (ukuran === "58" && font === "1") spasiKiri = 3;
+  
+  // Tambahkan margin kiri pada setiap baris
   return isi
     .split("\n")
-    .map(baris => "    " + baris)
+    .map(baris => " ".repeat(spasiKiri) + baris)
     .join("\n");
 }
 
@@ -1213,6 +1250,221 @@ modalPengaturan.addEventListener("click", (event) => {
   
 });
 
+// ===================================
+// MODAL PENGATURAN PRINTER
+// ===================================
+
+btnPengaturanPrinter.addEventListener("click", () => {
+  
+  muatPengaturanPrinter();
+  
+  modalPengaturanPrinter.classList.add("aktif");
+  
+  // Tutup dropdown menu
+  document.getElementById("menuDropdown").classList.remove("aktif");
+  
+});
+
+btnTutupPengaturanPrinter.addEventListener("click", () => {
+  
+  modalPengaturanPrinter.classList.remove("aktif");
+  
+});
+
+modalPengaturanPrinter.addEventListener("click", (event) => {
+  
+  if (event.target === modalPengaturanPrinter) {
+    modalPengaturanPrinter.classList.remove("aktif");
+  }
+  
+});
+
+// ===================================
+// PENGATURAN PRINTER
+// ===================================
+
+function muatPengaturanPrinter() {
+  
+  const data = localStorage.getItem("pengaturanPrinter");
+  
+  const pengaturan = data ?
+    JSON.parse(data) :
+    {
+      ukuranKertas: "80",
+      jenisFont: "0"
+    };
+  
+  ukuranKertas.value = pengaturan.ukuranKertas || "80";
+  jenisFont.value = pengaturan.jenisFont ?? "0";
+  
+}
+
+
+function simpanPengaturanPrinter() {
+  
+  const pengaturan = {
+    ukuranKertas: ukuranKertas.value,
+    jenisFont: jenisFont.value
+  };
+  
+  localStorage.setItem(
+    "pengaturanPrinter",
+    JSON.stringify(pengaturan)
+  );
+  
+  modalPengaturanPrinter.classList.remove("aktif");
+  
+  tampilkanAlert("Pengaturan printer berhasil disimpan!");
+  
+}
+
+btnSimpanPengaturanPrinter.addEventListener(
+  "click",
+  simpanPengaturanPrinter
+);
+
+function ambilLebarStruk() {
+  
+  const data = localStorage.getItem("pengaturanPrinter");
+  
+  const pengaturan = data ?
+    JSON.parse(data) :
+    {
+      ukuranKertas: "80",
+      jenisFont: "0"
+    };
+  
+  const ukuran = pengaturan.ukuranKertas;
+  const font = pengaturan.jenisFont;
+  
+  if (ukuran === "58" && font === "0") return 32;
+  if (ukuran === "58" && font === "1") return 40;
+  
+  if (ukuran === "80" && font === "0") return 40;
+  if (ukuran === "80" && font === "1") return 50;
+  
+  return 40;
+}
+
+
+// ===================================
+// TENTANG APLIKASI
+// ===================================
+
+btnTentang.addEventListener("click", () => {
+  muatVersiAplikasi();
+  modalTentang.classList.add("aktif");
+  menuDropdown.classList.remove("aktif");
+});
+
+btnTutupTentang.addEventListener("click", () => {
+  modalTentang.classList.remove("aktif");
+});
+
+modalTentang.addEventListener("click", (event) => {
+  if (event.target === modalTentang) {
+    modalTentang.classList.remove("aktif");
+  }
+});
+
+
+// ===================================
+// PANDUAN PENGGUNA
+// ===================================
+
+function bukaPanduan() {
+
+  modalPanduan.classList.add("aktif");
+
+  menuDropdown.classList.remove("aktif");
+
+}
+
+btnBukaPanduan.addEventListener("click", bukaPanduan);
+
+btnMenuPanduan.addEventListener("click", bukaPanduan);
+
+btnTutupPanduan.addEventListener("click", () => {
+
+  modalPanduan.classList.remove("aktif");
+
+});
+
+modalPanduan.addEventListener("click", (event) => {
+
+  if (event.target === modalPanduan) {
+
+    modalPanduan.classList.remove("aktif");
+
+  }
+
+});
+
+
+// ===================================
+// AMBIL VERSI APLIKASI
+// ===================================
+
+async function muatVersiAplikasi() {
+
+  try {
+
+    const registrasi =
+      await navigator.serviceWorker.ready;
+
+    const pekerjaAktif =
+      navigator.serviceWorker.controller ||
+      registrasi.active;
+
+    if (!pekerjaAktif) {
+      versiAplikasi.textContent = "Tidak tersedia";
+      return;
+    }
+
+    const kanal = new MessageChannel();
+
+    kanal.port1.onmessage = (event) => {
+
+      const namaCache = event.data;
+
+      const hasil = namaCache.match(
+        /kasir-cetak-v([^"]+)/
+      );
+
+      versiAplikasi.textContent = hasil
+        ? hasil[1]
+        : "Tidak diketahui";
+
+      kanal.port1.close();
+
+    };
+
+    pekerjaAktif.postMessage(
+      "AMBIL_VERSI",
+      [kanal.port2]
+    );
+
+    setTimeout(() => {
+
+      if (versiAplikasi.textContent === "Memuat...") {
+        versiAplikasi.textContent = "Tidak tersedia";
+        kanal.port1.close();
+      }
+
+    }, 3000);
+
+  } catch (error) {
+
+    versiAplikasi.textContent = "Tidak tersedia";
+
+    console.error("Gagal membaca versi aplikasi:", error);
+
+  }
+
+}
+
+
+
 let elemenFokusSebelumnya = null;
 
 function tampilkanAlert(pesan, judul = "Informasi", tombol = "Mengerti") {
@@ -1299,17 +1551,6 @@ async function bagikanAplikasi() {
   }
 }
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      await navigator.serviceWorker.register("./sw.js");
-      console.log("Service Worker berhasil didaftarkan!");
-    } catch (error) {
-      console.error("Service Worker gagal:", error);
-    }
-  });
-}
-
 // ===================================
 // PEMERIKSAAN SAAT APLIKASI DIBUKA
 // ===================================
@@ -1317,15 +1558,132 @@ if ("serviceWorker" in navigator) {
 document.addEventListener("DOMContentLoaded", async () => {
   
   // Awalnya tampilkan bagian koneksi
+
+  bagianKoneksi.hidden = false;
+  bagianTransaksi.hidden = true;
+  bagianTombol.hidden = true;
+  bagianUangTunai.hidden = true;
   /*
   bagianKoneksi.hidden = true;
   bagianTransaksi.hidden = false;
   bagianTombol.hidden = false;
   bagianUangTunai.hidden = false;
-  /**/
-  bagianKoneksi.hidden = false;
-  bagianTransaksi.hidden = true;
-  bagianTombol.hidden = true;
-  bagianUangTunai.hidden = true;
-  
+  */
 });
+
+// ===================================
+// PENDAFTARAN SERVICE WORKER
+// DAN DETEKSI PEMBARUAN
+// ===================================
+
+if ("serviceWorker" in navigator) {
+
+  let pembaruanDiterapkan = false;
+  let sedangMemintaPersetujuan = false;
+
+  navigator.serviceWorker.addEventListener(
+    "controllerchange",
+    () => {
+
+      if (pembaruanDiterapkan) return;
+
+      pembaruanDiterapkan = true;
+
+      window.location.reload();
+
+    }
+  );
+
+  window.addEventListener("load", async () => {
+
+    try {
+
+      const registrasi =
+        await navigator.serviceWorker.register("./sw.js");
+
+      console.log("Service Worker berhasil didaftarkan!");
+
+      // ===================================
+      // PERIKSA PEMBARUAN
+      // ===================================
+
+      async function periksaPembaruan() {
+
+        if (pembaruanDiterapkan) return;
+
+        if (sedangMemintaPersetujuan) return;
+
+        if (!registrasi.waiting) return;
+
+        if (!navigator.serviceWorker.controller) return;
+
+        sedangMemintaPersetujuan = true;
+
+        try {
+
+          const setuju = await tampilkanKonfirmasi(
+            "Pembaruan KasirCetak tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?"
+          );
+
+          if (setuju) {
+
+            registrasi.waiting.postMessage(
+              "AKTIFKAN_PEMBARUAN"
+            );
+
+          }
+
+        } finally {
+
+          sedangMemintaPersetujuan = false;
+
+        }
+
+      }
+
+      // ===================================
+      // DETEKSI PEMBARUAN BARU
+      // ===================================
+
+      registrasi.addEventListener("updatefound", () => {
+
+        const pekerjaBaru = registrasi.installing;
+
+        if (!pekerjaBaru) return;
+
+        pekerjaBaru.addEventListener("statechange", () => {
+
+          if (
+            pekerjaBaru.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+
+            periksaPembaruan();
+
+          }
+
+        });
+
+      });
+
+      // ===================================
+      // PERIKSA PEMBARUAN YANG SUDAH MENUNGGU
+      // ===================================
+
+      await periksaPembaruan();
+
+      // ===================================
+      // PERIKSA VERSI TERBARU DI SERVER
+      // ===================================
+
+      await registrasi.update();
+
+    } catch (error) {
+
+      console.error("Service Worker gagal:", error);
+
+    }
+
+  });
+
+}
