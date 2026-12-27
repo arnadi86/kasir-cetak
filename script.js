@@ -21,7 +21,7 @@ const inputNamaData = document.getElementById("inputNamaData")
 
 const btnMenu = document.getElementById("btnMenu");
 const btnBagiAplikasi = document.getElementById("btnBagiAplikasi");
-const btnHitungBarang = document.getElementById("btnHitungBarang");
+
 const btnPengaturan = document.getElementById("btnPengaturan");
 const modalPengaturan = document.getElementById("modalPengaturan");
 const btnTutupPengaturan = document.getElementById("btnTutupPengaturan");
@@ -43,6 +43,11 @@ const btnMenuPanduan = document.getElementById("btnMenuPanduan");
 const modalPanduan = document.getElementById("modalPanduan");
 const btnTutupPanduan = document.getElementById("btnTutupPanduan");
 const panduanSingkat = document.getElementById("panduanSingkat");
+
+const btnDukungan = document.getElementById("btnDukungan");
+const modalDukungan = document.getElementById("modalDukungan");
+const btnTutupDukungan = document.getElementById("btnTutupDukungan");
+const btnDukungSaweria = document.getElementById("btnDukungSaweria");
 
 const namaToko = document.getElementById("namaToko");
 const namaAdmin = document.getElementById("namaAdmin");
@@ -1403,6 +1408,44 @@ modalPanduan.addEventListener("click", (event) => {
 
 });
 
+// ===================================
+// DUKUNGAN ANDA
+// ===================================
+
+btnDukungan.addEventListener("click", () => {
+  
+  modalDukungan.classList.add("aktif");
+  
+  menuDropdown.classList.remove("aktif");
+  
+});
+
+btnTutupDukungan.addEventListener("click", () => {
+  
+  modalDukungan.classList.remove("aktif");
+  
+});
+
+modalDukungan.addEventListener("click", (event) => {
+  
+  if (event.target === modalDukungan) {
+    
+    modalDukungan.classList.remove("aktif");
+    
+  }
+  
+});
+
+btnDukungSaweria.addEventListener("click", () => {
+  
+  window.open(
+    "https://saweria.co/siapdan",
+    "_blank",
+    "noopener,noreferrer"
+  );
+  
+});
+
 
 // ===================================
 // AMBIL VERSI APLIKASI
@@ -1517,12 +1560,6 @@ function tampilkanKonfirmasi(pesan, judul = "Konfirmasi") {
     };
   });
 }
-
-btnHitungBarang.addEventListener("click", () => {
-  const url = "https://arnadi86.github.io/hitung-barang/";
-  window.open(url, "_blank");
-  openMenu();
-});
 
 btnBagiAplikasi.addEventListener("click", () => {
   bagikanAplikasi();

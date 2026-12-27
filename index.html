@@ -36,11 +36,6 @@
           Data Barang
         </button>
         
-        <button type="button" id="btnHitungBarang">
-          <i class="fa-solid fa-calculator"></i>
-          Hitung Barang
-        </button>
-        
         <button type="button" id="btnPengaturan">
           <i class="fa-solid fa-gear"></i>
           Pengaturan Toko
@@ -64,6 +59,11 @@
         <button type="button" id="btnTentang">
           <i class="fa-solid fa-circle-info"></i>
           Tentang Aplikasi
+        </button>
+        
+        <button type="button" id="btnDukungan">
+          <i class="fa-solid fa-heart"></i>
+          Dukungan Anda
         </button>
       </div>
       
@@ -142,10 +142,12 @@
         </div>
       </div>
       
-      <button type="button" id="btnBukaPanduan" class="btn-panduan-lengkap">
-        Baca Panduan Selengkapnya
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
+      <div class="button-selengkapnya">
+        <button type="button" id="btnBukaPanduan" class="btn-panduan-lengkap">
+          Baca Panduan Selengkapnya
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
     
     </section>
   
@@ -630,6 +632,64 @@
   
     </div>
   
+  </div>
+  
+  <!-- MODAL DUKUNGAN -->
+  <div id="modalDukungan" class="modal-pengaturan">
+    
+    <div class="modal-konten">
+      
+      <div class="modal-header">
+        <h3>
+          <i class="fa-solid fa-heart"></i>
+          Dukungan Anda
+        </h3>
+        
+        <button type="button" id="btnTutupDukungan" class="close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        
+        <div class="dukungan-konten">
+          
+          <div class="dukungan-icon">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          
+          <h2>Dukung KasirCetak</h2>
+          
+          <p class="dukungan-subjudul">
+            Setiap dukungan Anda sangat berarti.
+          </p>
+          
+          <p class="dukungan-deskripsi">
+            KasirCetak dikembangkan untuk membantu kegiatan
+            transaksi menjadi lebih mudah dan praktis.
+          </p>
+          
+          <p class="dukungan-deskripsi">
+            Dukungan Anda membantu pengembangan, pemeliharaan,
+            dan penyempurnaan aplikasi agar KasirCetak dapat
+            terus berkembang dan memberikan manfaat.
+          </p>
+          
+          <button type="button" id="btnDukungSaweria">
+            <i class="fa-solid fa-heart"></i>
+            Dukung Pengembangan KasirCetak
+          </button>
+          
+          <p class="dukungan-terima-kasih">
+            Terima kasih telah mendukung KasirCetak.
+          </p>
+          
+        </div>
+        
+      </div>
+      
+    </div>
+    
   </div>
 
   <!-- MODAL ALERT CUSTOM -->
