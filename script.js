@@ -42,6 +42,7 @@ const btnBukaPanduan = document.getElementById("btnBukaPanduan");
 const btnMenuPanduan = document.getElementById("btnMenuPanduan");
 const modalPanduan = document.getElementById("modalPanduan");
 const btnTutupPanduan = document.getElementById("btnTutupPanduan");
+const panduanSingkat = document.getElementById("panduanSingkat");
 
 const namaToko = document.getElementById("namaToko");
 const namaAdmin = document.getElementById("namaAdmin");
@@ -439,6 +440,7 @@ if (!navigator.bluetooth) {
 
 function aturStatusTerputus() {
   
+  panduanSingkat.hidden = false;
   bagianKoneksi.hidden = false;
   bagianTransaksi.hidden = true;
   bagianTombol.hidden = true;
@@ -559,6 +561,7 @@ btnHubungkan.addEventListener("click", async () => {
     // Memperbarui tampilan
     statusPrinter.textContent = "Printer terhubung!";
     
+    panduanSingkat.hidden = true;
     bagianKoneksi.hidden = true;
     bagianTransaksi.hidden = false;
     bagianTombol.hidden = false;
@@ -1558,12 +1561,14 @@ async function bagikanAplikasi() {
 document.addEventListener("DOMContentLoaded", async () => {
   
   // Awalnya tampilkan bagian koneksi
-
+  
+  panduanSingkat.hidden = false;
   bagianKoneksi.hidden = false;
   bagianTransaksi.hidden = true;
   bagianTombol.hidden = true;
   bagianUangTunai.hidden = true;
   /*
+  panduanSingkat.hidden = true;
   bagianKoneksi.hidden = true;
   bagianTransaksi.hidden = false;
   bagianTombol.hidden = false;
